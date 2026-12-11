@@ -1,4 +1,5 @@
-import { CV, PROFILE } from './constants';
+import Link from 'next/link';
+import { PROFILE } from './constants';
 
 export function Footer() {
   return (
@@ -13,9 +14,7 @@ export function Footer() {
             LINKEDIN
           </a>
           <a href={`mailto:${PROFILE.email}`}>EMAIL</a>
-          <a href={CV.href} download={CV.filename}>
-            CV
-          </a>
+          <Link href="/cv">HOJA DE VIDA</Link>
         </div>
       </div>
     </footer>

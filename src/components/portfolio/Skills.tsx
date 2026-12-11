@@ -1,12 +1,13 @@
+import Link from 'next/link';
 import { SKILLS, STROKE_ICONS, TECH_BADGES } from './data';
 import { Icon } from './Icon';
 import { OrbitingCircles } from './OrbitingCircles';
 
 const TILES: [string, string][] = [
-  ['CÓDIGO_LIMPIO', STROKE_ICONS.code],
-  ['BASES_ESCALABLES', STROKE_ICONS.db],
-  ['RENDIMIENTO', STROKE_ICONS.cpu],
-  ['DEVOPS', STROKE_ICONS.term],
+  ['FÁCIL DE MANTENER', STROKE_ICONS.code],
+  ['CRECE CON TU NEGOCIO', STROKE_ICONS.db],
+  ['CARGA RÁPIDA', STROKE_ICONS.cpu],
+  ['SIEMPRE EN LÍNEA', STROKE_ICONS.term],
 ];
 
 export function Skills() {
@@ -15,15 +16,15 @@ export function Skills() {
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <span className="eyebrow">HERRAMIENTAS_DIARIAS</span>
+            <span className="eyebrow">HERRAMIENTAS</span>
             <h2 className="display" style={{ marginTop: '0.75rem' }}>
-              TECH_STACK
+              CON QUÉ TRABAJO
             </h2>
             <div className="rule" style={{ marginTop: '1rem' }} />
           </div>
           <p className="muted sub">
-            Mis herramientas de cabecera para construir productos digitales. Siempre aprendiendo,
-            siempre evolucionando.
+            La tecnología detrás de tu página, para quien quiera el detalle. Si buscas mi hoja de
+            vida, está en <Link href="/cv">/cv</Link>.
           </p>
         </div>
         <div className="skills-grid">

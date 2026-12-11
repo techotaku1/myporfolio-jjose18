@@ -118,3 +118,18 @@
   inline-size: 100%;
   justify-content: center;
 }
+
+/* ---- CV page ---- */
+.portfolio-root .cv-intro {
+  padding-top: clamp(112px, 16vh, 168px);
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.portfolio-root .cv-intro h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+}
+.portfolio-root .cv-intro .lead {
+  max-width: 60ch;
+  margin: 1.25rem 0 2rem;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  text-wrap: pretty;
+}

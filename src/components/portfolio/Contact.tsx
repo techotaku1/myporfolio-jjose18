@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { PROFILE, WHATSAPP_URL } from './constants';
+import { PROFILE, WHATSAPP_MESSAGES, whatsappLink } from './constants';
+
+const CONTACT_WHATSAPP = whatsappLink(WHATSAPP_MESSAGES.contact);
 
 type FormState = { name: string; email: string; msg: string };
 type FormErrors = Partial<Record<keyof FormState, string>>;
@@ -24,10 +26,10 @@ export function Contact() {
   const submit = async () => {
     const next: FormErrors = {};
     if (!form.name.trim()) {
-      next.name = 'Requerido';
+      next.name = 'Escribe tu nombre';
     }
     if (!EMAIL_RE.test(form.email)) {
-      next.email = 'Email no válido';
+      next.email = 'Revisa el correo, por ejemplo nombre@correo.com';
     }
     if (form.msg.trim().length < 5) {
       next.msg = 'Cuéntame un poco más';
@@ -63,16 +65,16 @@ export function Contact() {
     <section className="sec contact divider" id="contacto">
       <div className="wrap contact-inner">
         <div className="contact-head reveal">
-          <span className="eyebrow">INITIATE_CONTACT</span>
+          <span className="eyebrow">CONTACTO</span>
           <h2 className="display" style={{ fontSize: 'clamp(2rem,5vw,3rem)', margin: '0.75rem 0' }}>
             HABLEMOS
           </h2>
           <p className="muted">
-            ¿Necesitas una aplicación web, una landing o automatizar un proceso con IA? La vía más
-            rápida es WhatsApp: normalmente respondo el mismo día.
+            ¿Quieres una página para tu negocio o dejar de responder lo mismo todos los días por
+            WhatsApp? Escríbeme por ahí: normalmente respondo el mismo día.
           </p>
           <a
-            href={WHATSAPP_URL}
+            href={CONTACT_WHATSAPP}
             className="btn"
             target="_blank"
             rel="noopener noreferrer"
@@ -83,7 +85,7 @@ export function Contact() {
           </a>
         </div>
         {sent ? (
-          <div className="form-ok">SEÑAL ENVIADA // Gracias, te responderé pronto.</div>
+          <div className="form-ok">Mensaje enviado. Gracias, te respondo pronto a tu correo.</div>
         ) : (
           <form
             className="form-row reveal"
@@ -106,11 +108,11 @@ export function Contact() {
                 {errs.name && <span className="err-msg">{errs.name}</span>}
               </div>
               <div className={`field${errs.email ? ' err' : ''}`}>
-                <label htmlFor="email">EMAIL</label>
+                <label htmlFor="email">CORREO</label>
                 <input
                   id="email"
                   type="email"
-                  aria-label="Email"
+                  aria-label="Correo"
                   value={form.email}
                   onChange={set('email')}
                   placeholder="tu@correo.com"
@@ -135,7 +137,7 @@ export function Contact() {
               disabled={sending}
               style={{ width: '100%', justifyContent: 'center' }}
             >
-              {sending ? 'ENVIANDO…' : 'ENVIAR TRANSMISIÓN'}
+              {sending ? 'ENVIANDO…' : 'ENVIAR MENSAJE'}
             </button>
             {failed && (
               <span className="err-msg" role="alert">
@@ -146,7 +148,7 @@ export function Contact() {
         )}
         <div className="contact-meta">
           <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+          <a href={CONTACT_WHATSAPP} target="_blank" rel="noopener noreferrer">
             {PROFILE.phone}
           </a>
           <span>{PROFILE.location}</span>

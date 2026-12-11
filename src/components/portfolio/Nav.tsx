@@ -1,6 +1,6 @@
 'use client';
 
-import { Bot, FolderGit2, Layers, Mail, Route, Store } from 'lucide-react';
+import { FolderGit2, Layers, Mail, Store } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { NavItem } from '@/components/ui/limelight-nav';
 import { LimelightNav } from '@/components/ui/limelight-nav';
@@ -8,9 +8,7 @@ import { LimelightNav } from '@/components/ui/limelight-nav';
 const SECTIONS = [
   { id: 'servicios', label: 'Servicios', icon: <Store /> },
   { id: 'proyectos', label: 'Proyectos', icon: <FolderGit2 /> },
-  { id: 'ia', label: 'IA · Agentes', icon: <Bot /> },
-  { id: 'stack', label: 'Stack', icon: <Layers /> },
-  { id: 'experiencia', label: 'Trayectoria', icon: <Route /> },
+  { id: 'stack', label: 'Herramientas', icon: <Layers /> },
   { id: 'contacto', label: 'Contacto', icon: <Mail /> },
 ] as const;
 
@@ -73,7 +71,7 @@ export function Nav() {
         />
 
         <a className="btn btn-outline nav-cta" href="#contacto">
-          hablemos.sh
+          Hablemos
         </a>
       </div>
     </header>

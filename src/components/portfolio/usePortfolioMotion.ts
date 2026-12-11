@@ -187,8 +187,8 @@ export function usePortfolioMotion(root: RefObject<HTMLElement | null>) {
       const mm = gsap.matchMedia();
 
       mm.add(MOTION_OK, () => {
-        // Created first: the hero sits at the top of the page.
-        const restoreHero = playHeroEntrance(scope);
+        // Created first: the hero sits at the top of the page. Pages without one skip it.
+        const restoreHero = scope.querySelector('.hero') ? playHeroEntrance(scope) : undefined;
         revealSectionHeads(scope);
         // CSS hides `.reveal` under the same query, so content stays visible without
         // JavaScript or with reduced motion.
