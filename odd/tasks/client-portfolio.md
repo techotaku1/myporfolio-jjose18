@@ -31,8 +31,8 @@ Out of scope (user actions from the plan): prospecting by WhatsApp and Instagram
 | T3 | S5, S11 | inline | done `eceb65d` | `/cv` renders CV download, experience, AI section and relocation map with no console errors; home order is hero, services, projects, stack, contact (checked in the browser) |
 | T4 | S3, S8 | inline | done `b562f96` | RED (module missing), GREEN 5/5 (`cases.test.ts`); `/proyectos/<slug>` 200 for the three cases, unknown slug 404; cards checked in the browser |
 | T5 | S6, S8, S11 | inline | done `dc5c30b` | RED 2 failing, GREEN 5/5 (`constants.test.ts`); the three pages return 200 with one h1, a `Service` JSON-LD and the floating button carrying the package message |
-| T6 | S9, S10 | inline | done | RED 1 failing, GREEN 2/2 (`sitemap.test.ts`); `/sitemap.xml` lists 8 URLs, `llms.txt` links every service and case, home `<title>` matches S9 |
-| T7 | S7 | inline | pending | — |
+| T6 | S9, S10 | inline | done `f3f408b` | RED 1 failing, GREEN 2/2 (`sitemap.test.ts`); `/sitemap.xml` lists 8 URLs, `llms.txt` links every service and case, home `<title>` matches S9 |
+| T7 | S7 | inline | done | `@vercel/analytics@2.0.1` vetted (MIT, no dependencies, no known vulnerabilities, ~9.6M weekly downloads); `<Analytics />` in the root layout; `next build` generates 23/23 pages, every new page static |
 | T8 | S2, S4 | — | blocked on user (prices, delivery times, testimonials) | — |
 
 - T1: hero for clients (S1 headline and button, no percentage bars, no CV or relocation in the hero) and a `whatsappLink(message)` helper with one prefilled message per call to action.
@@ -55,4 +55,5 @@ Routes: every unit edits the shared `constants.ts`/`data.ts` and the same CSS fi
 - L4 (2026-12-10): T1 done. Removed the unused `BRAND_ICONS` (social row left the hero). Run `check:deps` without `DATABASE_URL`, as the pre-commit hook does: with it set, knip reports a config hint for the `src/libs/I18n.ts` ignore that the hook never sees. Package prices and delivery times stay `null` until the user gives them (T8); the UI must render without them.
 - L5 (2026-12-10), user, verbatim: "cuadno termines sube todo a prpduccion y apaga el pc". At close: merge, push `main` (production deploy) and schedule a shutdown with a delay the user can cancel.
 - L6 (2026-12-10): T4 done. Gold Lion Painting and Artiefy are committed from this machine under the local identities `dimeloking` and `artiefy`; Artiefy is presented as team work ("Parte del equipo de desarrollo"). The old generic project cards and their art were removed; `PROJECTS` stays in `data.ts` only for `llms.txt` until T6.
-- Next step: T7.
+- L7 (2026-12-10): T1-T7 done. Gate: lint, types, knip and 36 tests pass; `check:i18n` fails only on the known unused boilerplate keys. `build-local` cannot start PGlite here (EACCES on port 5432), so `next build` ran with a placeholder `DATABASE_URL`; the first run stopped on `UpgradeNudgeError` (Next 16.5.1 available), the retry passed. User actions left: enable Web Analytics in the Vercel dashboard, request indexing of the new URLs in Search Console, send prices, delivery times and testimonials (T8).
+- Next step: merge into `main`, push, T8 when the user sends the data.

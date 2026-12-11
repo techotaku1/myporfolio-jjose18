@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { notFound } from 'next/navigation';
@@ -51,6 +52,8 @@ export default async function RootLayout(props: {
     <html lang={CONTENT_LANG}>
       <body>
         <NextIntlClientProvider>{props.children}</NextIntlClientProvider>
+        {/* Cookieless page views; the package wraps itself in Suspense for its search-param read. */}
+        <Analytics />
       </body>
     </html>
   );
