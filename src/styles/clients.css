@@ -43,3 +43,78 @@
   color: var(--muted);
   text-wrap: pretty;
 }
+
+/* ---- shared ---- */
+.portfolio-root .visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- service packages ---- */
+/* Each package spans five shared rows (name, summary, includes, terms, action) so the
+   regions line up across a row of packages through subgrid. */
+.portfolio-root .packages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+}
+.portfolio-root .package {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 1rem;
+  padding: 1.75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.portfolio-root .package h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.portfolio-root .package > p {
+  text-wrap: pretty;
+}
+.portfolio-root .package-includes {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+  padding-inline-start: 1.1rem;
+  list-style: square;
+  font-size: 0.95rem;
+}
+.portfolio-root .package-includes li::marker {
+  color: var(--primary);
+}
+.portfolio-root .package-terms {
+  grid-row: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  align-self: end;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.portfolio-root .package-terms dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.portfolio-root .package-terms dd {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.portfolio-root .package > footer {
+  grid-row: 5;
+}
+.portfolio-root .package > footer .btn {
+  inline-size: 100%;
+  justify-content: center;
+}

@@ -26,8 +26,8 @@ Out of scope (user actions from the plan): prospecting by WhatsApp and Instagram
 
 | ID | Specs | Route | Status | Evidence |
 | -- | ----- | ----- | ------ | -------- |
-| T1 | S1, S5, S6, S11 | inline (one behavior, shared constants) | done | RED 3/3 failing, GREEN 3/3 (`constants.test.ts`); hero checked at 1280 and 375 px |
-| T2 | S2, S6, S11 | inline | pending | — |
+| T1 | S1, S5, S6, S11 | inline (one behavior, shared constants) | done `a2e753d` | RED 3/3 failing, GREEN 3/3 (`constants.test.ts`); hero checked at 1280 and 375 px |
+| T2 | S2, S6, S11 | inline | done | three packages with their own WhatsApp message (covered by `constants.test.ts`); section checked at 1280 px |
 | T3 | S5, S11 | inline | pending | — |
 | T4 | S3, S8 | inline | pending | — |
 | T5 | S6, S8, S11 | inline | pending | — |
@@ -53,4 +53,5 @@ Routes: every unit edits the shared `constants.ts`/`data.ts` and the same CSS fi
 - **L2** (2026-12-10, user): "Con ODD"
 - **L3** (2026-12-10): exploration. Nothing from step 2 exists yet: H1 "FULL STACK AI_DEV_", percentage bars, "VER MÁS" to `#contacto`, "ENVIAR TRANSMISIÓN", CV and relocation in the hero, one WhatsApp message for everything, `data-analytics` attributes with no consumer. Contained branch `feat/gsap-scroll-animations` deleted (tip `e532c5e`). Live case sites answer 200.
 - L4 (2026-12-10): T1 done. Removed the unused `BRAND_ICONS` (social row left the hero). Run `check:deps` without `DATABASE_URL`, as the pre-commit hook does: with it set, knip reports a config hint for the `src/libs/I18n.ts` ignore that the hook never sees. Package prices and delivery times stay `null` until the user gives them (T8); the UI must render without them.
-- Next step: T2.
+- L5 (2026-12-10), user, verbatim: "cuadno termines sube todo a prpduccion y apaga el pc". At close: merge, push `main` (production deploy) and schedule a shutdown with a delay the user can cancel.
+- Next step: T3.
