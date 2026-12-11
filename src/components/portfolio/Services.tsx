@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { SERVICES, whatsappLink } from './constants';
 
 export function Services() {
@@ -47,7 +48,7 @@ export function Services() {
                   Te digo precio y tiempo de entrega por WhatsApp, según lo que necesites.
                 </p>
               )}
-              <footer>
+              <footer className="package-actions">
                 <a
                   href={whatsappLink(service.message)}
                   className="btn"
@@ -57,6 +58,10 @@ export function Services() {
                   Cotizar por WhatsApp
                   <span className="visually-hidden">: {service.name}</span>
                 </a>
+                <Link href={{ pathname: `/${service.slug}` }}>
+                  Ver todo lo que incluye
+                  <span className="visually-hidden">: {service.name}</span>
+                </Link>
               </footer>
             </article>
           ))}

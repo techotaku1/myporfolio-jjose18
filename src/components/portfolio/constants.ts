@@ -47,7 +47,7 @@ export const WHATSAPP_MESSAGES = {
 export const WHATSAPP_URL = whatsappLink(WHATSAPP_MESSAGES.general);
 
 /** URL slug of each service page. */
-type ServiceSlug = 'landing-pages' | 'paginas-web-cali' | 'automatizacion-whatsapp';
+export type ServiceSlug = 'landing-pages' | 'paginas-web-cali' | 'automatizacion-whatsapp';
 
 type Service = {
   slug: ServiceSlug;
@@ -61,6 +61,16 @@ type Service = {
   delivery: string | null;
   /** Prefilled WhatsApp text for this package. */
   message: string;
+  /** H1 of the service page, written for the search the page answers. */
+  headline: string;
+  /** Opening paragraph of the service page. */
+  intro: string;
+  /** Kinds of business the package fits. */
+  forWho: readonly string[];
+  metaTitle: string;
+  metaDescription: string;
+  /** Slugs of real cases that show this package. */
+  relatedCases: readonly string[];
 };
 
 /** Service packages, used by the home page, the service pages and the structured data. */
@@ -79,6 +89,18 @@ export const SERVICES: readonly Service[] = [
     priceFrom: null,
     delivery: null,
     message: 'Hola Jose David, quiero cotizar una landing page para mi negocio.',
+    headline: 'Landing pages que llevan a tus clientes directo a WhatsApp',
+    intro:
+      'Una sola página, clara y rápida, para vender un servicio, lanzar una promoción o recibir pedidos. Quien la visita entiende lo que ofreces y te escribe por WhatsApp con un toque.',
+    forWho: [
+      'Negocios que pautan en Instagram, Facebook o Google y necesitan a dónde mandar la gente',
+      'Profesionales que venden un solo servicio: estética, asesorías, clases, consultorías',
+      'Lanzamientos y promociones con fecha límite',
+    ],
+    metaTitle: 'Landing pages con botón de WhatsApp',
+    metaDescription:
+      'Landing pages para negocios de Cali y Colombia: una página clara, rápida en el celular y con un botón que lleva a tus clientes directo a tu WhatsApp.',
+    relatedCases: ['vitaly-skin-care'],
   },
   {
     slug: 'paginas-web-cali',
@@ -94,6 +116,18 @@ export const SERVICES: readonly Service[] = [
     priceFrom: null,
     delivery: null,
     message: 'Hola Jose David, quiero cotizar una página web completa para mi negocio.',
+    headline: 'Páginas web para negocios en Cali',
+    intro:
+      'La página completa de tu negocio: lo que ofreces, fotos, ubicación, horario y un botón de WhatsApp en cada servicio. Hecha para que te encuentren en Google cuando buscan lo que vendes en Cali.',
+    forWho: [
+      'Negocios con local en Cali: restaurantes, salones, consultorios, talleres, tiendas',
+      'Empresas de servicios que quieren aparecer en Google por cada servicio y cada zona',
+      'Negocios que hoy solo tienen Instagram y quieren una página propia',
+    ],
+    metaTitle: 'Páginas web para negocios en Cali',
+    metaDescription:
+      'Diseño de páginas web para negocios en Cali: servicios, fotos, ubicación y WhatsApp, pensadas para el celular y para aparecer en Google.',
+    relatedCases: ['gold-lion-painting', 'vitaly-skin-care'],
   },
   {
     slug: 'automatizacion-whatsapp',
@@ -101,12 +135,46 @@ export const SERVICES: readonly Service[] = [
     desc: 'Deja de responder a mano lo mismo todos los días: respuestas, recordatorios y registros que se hacen solos.',
     includes: [
       'Revisión de cómo atiendes hoy a tus clientes',
-      'Flujo automático conectado a tu WhatsApp',
+      'Flujo automático hecho con n8n y conectado a tu WhatsApp',
       'Pruebas con casos reales de tu negocio',
       'Guía corta para que tú o tu equipo lo usen',
     ],
     priceFrom: null,
     delivery: null,
     message: 'Hola Jose David, quiero automatizar la atención por WhatsApp de mi negocio.',
+    headline: 'Automatización de WhatsApp para tu negocio',
+    intro:
+      'Si todos los días respondes las mismas preguntas, confirmas citas a mano o copias pedidos a una hoja de cálculo, eso se puede automatizar. Tú atiendes lo importante y lo repetitivo se hace solo.',
+    forWho: [
+      'Negocios que reciben muchas preguntas repetidas por WhatsApp',
+      'Consultorios y salones que confirman o recuerdan citas a mano',
+      'Tiendas que anotan pedidos uno por uno',
+    ],
+    metaTitle: 'Automatización de WhatsApp para negocios',
+    metaDescription:
+      'Automatiza la atención por WhatsApp de tu negocio: respuestas a preguntas frecuentes, recordatorios de citas y registro de pedidos, sin hacerlo a mano.',
+    relatedCases: [],
   },
 ];
+
+/** How a project goes, from the first message to the published page. */
+export const PROCESS_STEPS = [
+  'Me escribes por WhatsApp y me cuentas qué vendes y a quién.',
+  'Te propongo qué llevaría la página, el precio y la fecha de entrega.',
+  'La construyo y la revisas antes de publicarla.',
+  'La publico y te explico cómo pedir cambios.',
+] as const;
+
+/**
+ * Finds a service package by its page slug.
+ * @param slug - The service page slug.
+ * @returns The matching package.
+ * @throws {Error} When no package has that slug.
+ */
+export function getService(slug: ServiceSlug) {
+  const service = SERVICES.find((item) => item.slug === slug);
+  if (!service) {
+    throw new Error(`Unknown service: ${slug}`);
+  }
+  return service;
+}

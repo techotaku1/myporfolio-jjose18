@@ -1,5 +1,7 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SERVICES, WHATSAPP_MESSAGES, WHATSAPP_URL, whatsappLink } from './constants';
+import { getService, SERVICES, WHATSAPP_MESSAGES, WHATSAPP_URL, whatsappLink } from './constants';
 
 const CHAT = 'https://wa.me/573241149554';
 
@@ -26,6 +28,27 @@ describe('constants', () => {
       ];
 
       expect(new Set(messages).size).toBe(messages.length);
+    });
+  });
+
+  describe(getService, () => {
+    it('returns the package for its page slug', () => {
+      expect(getService('landing-pages').name).toBe('Landing page');
+    });
+  });
+
+  describe('service pages', () => {
+    it('gives every package its own page under the portfolio routes', () => {
+      for (const service of SERVICES) {
+        const page = path.join(
+          process.cwd(),
+          'src/app/[locale]/(portfolio)',
+          service.slug,
+          'page.tsx',
+        );
+
+        expect(existsSync(page)).toBeTruthy();
+      }
     });
   });
 });
