@@ -1,5 +1,6 @@
+import { CASES } from '@/components/portfolio/caseStudies';
 import { PHONE_E164, SERVICES, WHATSAPP_URL } from '@/components/portfolio/constants';
-import { EDU, EXPERIENCE, PROJECTS, SKILLS } from '@/components/portfolio/data';
+import { EDU, EXPERIENCE, SKILLS } from '@/components/portfolio/data';
 import { getBaseUrl } from '@/utils/Helpers';
 
 /**
@@ -14,13 +15,16 @@ import { getBaseUrl } from '@/utils/Helpers';
 export function GET() {
   const baseUrl = getBaseUrl();
 
-  const services = SERVICES.map((service) => `- **${service.name}**: ${service.desc}`).join('\n');
+  const services = SERVICES.map(
+    (service) =>
+      `### ${service.name}\n${service.desc}\nIncluye: ${service.includes.join('; ')}.\nPágina: ${baseUrl}/${service.slug}`,
+  ).join('\n\n');
 
   const skills = SKILLS.map((group) => `- **${group.cat}**: ${group.items.join(', ')}`).join('\n');
 
-  const projects = PROJECTS.map(
-    (project) =>
-      `### ${project.title}\n${project.desc}\nStack: ${project.tags.join(', ')}. Rol: ${project.role}.`,
+  const cases = CASES.map(
+    (item) =>
+      `### ${item.name}\n${item.business} ${item.summary}\nRol: ${item.role}. Sitio en vivo: ${item.url}\nCaso: ${baseUrl}/proyectos/${item.slug}`,
   ).join('\n\n');
 
   const experience = EXPERIENCE.map(
@@ -32,7 +36,7 @@ export function GET() {
 
   const body = `# Jose David Gonzalez
 
-> Desarrollador Full-Stack & AI radicado en Cali, Valle del Cauca, Colombia. Construye aplicaciones web a medida con React, Next.js y TypeScript, servicios backend con Python y FastAPI, y automatizaciones con IA. Disponible para proyectos freelance y trabajo remoto con empresas de Colombia, Estados Unidos y España.
+> Desarrollador web freelance en Cali, Valle del Cauca, Colombia. Hace páginas web, landing pages y automatizaciones de WhatsApp para negocios, para que sus clientes los encuentren en Google y les escriban por WhatsApp. También trabaja en remoto con empresas de Colombia, Estados Unidos y España.
 
 - Sitio oficial: ${baseUrl}
 - Idioma del contenido: español (es-CO); se comunica también en inglés
@@ -51,7 +55,7 @@ Trabaja con especificaciones antes del código, mediante Spec-Driven Development
 
 ## Servicios
 
-Toma proyectos de desarrollo web para empresas, emprendedores y agencias de Colombia, Estados Unidos y España, en remoto. La vía de contacto más rápida es WhatsApp al ${PHONE_E164}; normalmente responde el mismo día.
+Ofrece tres paquetes para negocios de Cali y del resto de Colombia, y toma proyectos en remoto para Estados Unidos y España. La vía de contacto más rápida es WhatsApp al ${PHONE_E164}; normalmente responde el mismo día.
 
 ${services}
 
@@ -59,9 +63,9 @@ ${services}
 
 ${skills}
 
-## Proyectos
+## Casos reales
 
-${projects}
+${cases}
 
 ## Experiencia
 
@@ -73,7 +77,8 @@ ${education}
 
 ## Recursos
 
-- [Portfolio](${baseUrl}): página principal con perfil, servicios, proyectos y contacto.
+- [Inicio](${baseUrl}): servicios, casos reales y contacto.
+- [Hoja de vida](${baseUrl}/cv): experiencia, formación y disponibilidad para trabajo remoto o reubicación.
 - [WhatsApp](${WHATSAPP_URL}): canal directo para solicitar una cotización.
 - [Sitemap](${baseUrl}/sitemap.xml): índice de URLs indexables.
 

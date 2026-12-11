@@ -5,36 +5,28 @@ import { getBaseUrl } from '@/utils/Helpers';
 
 const BASE_URL = getBaseUrl();
 
+const TITLE = 'Desarrollador Web Freelance en Cali | Páginas Web y Automatización';
+
 const DESCRIPTION =
-  'Full-Stack & AI Developer freelance en Cali, Colombia. Apps web con React, Next.js y Python para empresas de Colombia, EE. UU. y España, en remoto.';
+  'Páginas web, landing pages y automatización de WhatsApp para negocios en Cali. Tus clientes te encuentran en Google y te escriben por WhatsApp.';
 
 export const metadata: Metadata = {
-  // `absolute` skips the layout's `%s | Jose David Gonzalez` template, which would repeat the name
-  title: { absolute: 'Jose David Gonzalez — Full-Stack & AI Developer' },
+  // `absolute` skips the layout's `%s | Jose David Gonzalez` template
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
+    'desarrollador web Cali',
+    'desarrollador web freelance Cali',
+    'páginas web Cali',
+    'diseño de páginas web Cali',
+    'landing page Cali',
+    'automatización de WhatsApp',
+    'página web para negocio',
+    'desarrollo de paginas web Valle del Cauca',
+    'desarrollador web Colombia',
     'Jose David Gonzalez',
-    'desarrollador full-stack',
-    'AI developer',
     'freelance full-stack developer',
     'remote Next.js developer',
-    'hire React developer',
-    'nearshore developer Colombia',
-    'Claude Code',
-    'React',
-    'Next.js',
-    'TypeScript',
-    'Python',
-    'FastAPI',
-    'sistemas agénticos',
-    'inteligencia artificial',
-    'desarrollador web Cali',
-    'desarrollador web Colombia',
-    'crear aplicacion web Colombia',
-    'programador freelance Cali',
-    'desarrollo de paginas web Valle del Cauca',
-    'Colombia',
-    'freelance',
   ],
   authors: [{ name: 'Jose David Gonzalez', url: BASE_URL }],
   creator: 'Jose David Gonzalez',
@@ -46,12 +38,12 @@ export const metadata: Metadata = {
     locale: 'es_CO',
     url: BASE_URL,
     siteName: 'Jose David Gonzalez — Portfolio',
-    title: 'Jose David Gonzalez — Full-Stack & AI Developer',
+    title: TITLE,
     description: DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jose David Gonzalez — Full-Stack & AI Developer',
+    title: TITLE,
     description: DESCRIPTION,
   },
   robots: {
@@ -122,9 +114,9 @@ const jsonLd = {
     {
       '@type': 'ProfessionalService',
       '@id': `${BASE_URL}/#service`,
-      name: 'Jose David Gonzalez — Desarrollo de aplicaciones web',
+      name: 'Jose David Gonzalez — Desarrollo web en Cali',
       description:
-        'Desarrollo de aplicaciones web a medida, landing pages, backends y automatizaciones con IA para empresas y emprendedores de Colombia, Estados Unidos y España, en remoto.',
+        'Páginas web, landing pages y automatización de WhatsApp para negocios de Cali y del resto de Colombia, con trabajo remoto para Estados Unidos y España.',
       url: BASE_URL,
       image: `${BASE_URL}/pic_profile_avatar.jpg`,
       provider: { '@id': `${BASE_URL}/#person` },
@@ -158,10 +150,12 @@ const jsonLd = {
         name: 'Servicios de desarrollo web',
         itemListElement: SERVICES.map((service) => ({
           '@type': 'Offer',
+          url: `${BASE_URL}/${service.slug}`,
           itemOffered: {
             '@type': 'Service',
             name: service.name,
             description: service.desc,
+            url: `${BASE_URL}/${service.slug}`,
             areaServed: [
               { '@type': 'Country', name: 'Colombia' },
               { '@type': 'Country', name: 'United States' },

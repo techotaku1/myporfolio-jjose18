@@ -15,40 +15,6 @@ export const STROKE_ICONS = {
   close: 'M6 6l12 12M18 6 6 18',
 } as const;
 
-type ProjectArtType = 'social' | 'flow' | 'window';
-
-export type Project = {
-  title: string;
-  art: ProjectArtType;
-  desc: string;
-  tags: string[];
-  role: string;
-};
-
-export const PROJECTS: Project[] = [
-  {
-    title: 'Plataforma EdTech Social',
-    art: 'social',
-    desc: 'Ecosistema educativo impulsado por IA donde los estudiantes no solo consumen cursos, sino que comparten y colaboran en proyectos a través de un feed social en tiempo real.',
-    tags: ['Next.js 16', 'Shadcn/UI', 'Neon · Postgres', 'Drizzle ORM', 'AWS S3', 'Clerk'],
-    role: 'Full-Stack · Remoto',
-  },
-  {
-    title: 'Automatización de Workflows',
-    art: 'flow',
-    desc: 'Diseño e implementación de flujos de trabajo automatizados con n8n, conectando servicios y procesos para eliminar tareas repetitivas e integrar IA generativa en el pipeline.',
-    tags: ['n8n', 'Webhooks', 'APIs', 'IA Generativa'],
-    role: 'Automatización',
-  },
-  {
-    title: 'Apps Web Freelance',
-    art: 'window',
-    desc: 'Desarrollo de aplicaciones web a medida con React y Next.js, con backend sobre AWS y SQLite, enfocadas en rendimiento, SEO y experiencia de usuario responsive.',
-    tags: ['React', 'Next.js', 'AWS', 'SQLite', 'SEO'],
-    role: 'Freelance · 2024',
-  },
-];
-
 export type AiTool = { n: string; name: string; desc: string };
 
 export const AI_TOOLS: AiTool[] = [
