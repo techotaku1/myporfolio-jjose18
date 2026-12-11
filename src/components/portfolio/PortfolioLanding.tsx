@@ -1,12 +1,12 @@
 'use client';
 
 import { useRef } from 'react';
+import { Cases } from './Cases';
 import { Contact } from './Contact';
 import { Footer } from './Footer';
 import { Hero } from './Hero';
 import { HexagonBackground } from './HexagonBackground';
 import { Nav } from './Nav';
-import { Projects } from './Projects';
 import { Services } from './Services';
 import { Skills } from './Skills';
 import { usePortfolioMotion } from './usePortfolioMotion';
@@ -24,7 +24,7 @@ export function PortfolioLanding() {
         <main>
           <Hero />
           <Services />
-          <Projects />
+          <Cases />
           <Skills />
           <Contact />
         </main>

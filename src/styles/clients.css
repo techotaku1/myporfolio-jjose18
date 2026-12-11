@@ -133,3 +133,131 @@
   font-size: clamp(1rem, 1.4vw, 1.15rem);
   text-wrap: pretty;
 }
+
+/* ---- case cards (home) ---- */
+.portfolio-root .cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+}
+.portfolio-root .case-card {
+  position: relative;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 1rem;
+  padding-bottom: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: border-color 0.25s ease;
+}
+.portfolio-root .case-card > img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--border);
+}
+.portfolio-root .case-card > :not(img) {
+  padding-inline: 1.5rem;
+}
+.portfolio-root .case-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+.portfolio-root .case-card > p {
+  font-size: 0.95rem;
+  text-wrap: pretty;
+}
+.portfolio-root .case-card a.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.portfolio-root .case-card a.card-link:focus-visible {
+  outline: none;
+}
+.portfolio-root .case-card:has(a.card-link:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.portfolio-root .case-card:has(a.card-link:hover) {
+  border-color: var(--primary-line);
+}
+.portfolio-root .case-card:has(a.card-link:hover) h3 {
+  color: var(--primary);
+}
+.portfolio-root .case-card footer a {
+  position: relative;
+  z-index: 1;
+  font-size: 0.9rem;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---- subpages (cases and services) ---- */
+.portfolio-root .subpage {
+  padding-top: clamp(112px, 16vh, 168px);
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+.portfolio-root .subpage-intro h1 {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  text-wrap: balance;
+}
+.portfolio-root .subpage-kicker {
+  margin-bottom: 0.75rem;
+  color: var(--primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.portfolio-root .subpage-intro .lead {
+  max-width: 58ch;
+  margin: 1.25rem 0 2rem;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  text-wrap: pretty;
+}
+.portfolio-root .case-shot {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: clamp(2.5rem, 6vw, 4rem);
+}
+.portfolio-root .case-shot img {
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--border);
+}
+.portfolio-root .case-shot figcaption {
+  font-size: 0.85rem;
+}
+.portfolio-root .subpage-section {
+  display: grid;
+  gap: 1.25rem;
+  margin-block: clamp(2.5rem, 6vw, 4rem);
+}
+.portfolio-root .subpage h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.portfolio-root .subpage-section > ul,
+.portfolio-root .subpage-section > p,
+.portfolio-root .subpage-section > ol {
+  max-width: 62ch;
+}
+.portfolio-root .cta-band {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: clamp(3rem, 8vw, 5rem);
+  padding-block: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--border);
+}
+.portfolio-root .cta-band p {
+  max-width: 52ch;
+}

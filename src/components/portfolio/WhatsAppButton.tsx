@@ -1,9 +1,14 @@
-import { WHATSAPP_URL } from './constants';
+import { WHATSAPP_URL, whatsappLink } from './constants';
 
-export function WhatsAppButton() {
+/**
+ * Floating WhatsApp button, fixed to the corner on every screen size.
+ * @param props - `message` replaces the general prefilled text, so each page says where the chat came from.
+ * @returns The floating link that opens the chat.
+ */
+export function WhatsAppButton(props: { message?: string }) {
   return (
     <a
-      href={WHATSAPP_URL}
+      href={props.message ? whatsappLink(props.message) : WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
       className="wa-btn"

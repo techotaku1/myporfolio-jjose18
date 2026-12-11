@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useRef } from 'react';
 import { AiSection } from './AiSection';
 import { Availability } from './Availability';
@@ -8,10 +7,8 @@ import { CV, PROFILE } from './constants';
 import { Experience } from './Experience';
 import { Footer } from './Footer';
 import { HexagonBackground } from './HexagonBackground';
+import { SubpageHeader } from './SubpageHeader';
 import { usePortfolioMotion } from './usePortfolioMotion';
-
-// The home lives at the dynamic `[locale]` segment, so typed routes only accept it as an object.
-const HOME = { pathname: '/' };
 
 export function CvLanding() {
   const root = useRef<HTMLDivElement>(null);
@@ -21,18 +18,7 @@ export function CvLanding() {
     <>
       <HexagonBackground />
       <div className="hbg-content" ref={root}>
-        <header className="nav">
-          <div className="wrap nav-inner">
-            <Link href={HOME} className="logo">
-              Jose
-              <span>_</span>
-              Gonzalez
-            </Link>
-            <Link className="btn btn-outline" href={HOME}>
-              Volver al inicio
-            </Link>
-          </div>
-        </header>
+        <SubpageHeader />
         <main>
           <section className="cv-intro" id="top">
             <div className="wrap">

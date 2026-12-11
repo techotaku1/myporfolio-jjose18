@@ -15,7 +15,7 @@ export const STROKE_ICONS = {
   close: 'M6 6l12 12M18 6 6 18',
 } as const;
 
-export type ProjectArtType = 'social' | 'flow' | 'window';
+type ProjectArtType = 'social' | 'flow' | 'window';
 
 export type Project = {
   title: string;
