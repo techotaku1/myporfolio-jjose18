@@ -1,5 +1,6 @@
 import { Inter_Tight, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import '@/styles/portfolio.css';
+import '@/styles/clients.css';
 
 const fontDisplay = Inter_Tight({
   subsets: ['latin'],
