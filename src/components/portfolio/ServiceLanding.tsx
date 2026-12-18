@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getBaseUrl } from '@/utils/Helpers';
 import { findCase } from './caseStudies';
 import type { ServiceSlug } from './constants';
-import { getService, PROCESS_STEPS, serviceOffer, whatsappLink } from './constants';
+import { getService, PRICING_NOTE, PROCESS_STEPS, serviceOffer, whatsappLink } from './constants';
 import { Footer } from './Footer';
 import { HexagonBackground } from './HexagonBackground';
 import { PackageTerms } from './PackageTerms';
@@ -98,6 +98,7 @@ export function ServiceLanding(props: { slug: ServiceSlug }) {
               delivery={service.delivery}
               priceNote={service.priceNote}
             />
+            <p className="muted packages-note">{PRICING_NOTE}.</p>
           </section>
           <section className="wrap subpage-section">
             <h2>Cómo trabajamos</h2>
