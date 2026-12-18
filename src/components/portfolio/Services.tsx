@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { SERVICES, whatsappLink } from './constants';
+import { PRICING_NOTE, SERVICES, whatsappLink } from './constants';
+import { PackageTerms } from './PackageTerms';
 
 export function Services() {
   return (
@@ -28,26 +29,11 @@ export function Services() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              {service.priceFrom || service.delivery ? (
-                <dl className="package-terms">
-                  {service.priceFrom ? (
-                    <div>
-                      <dt>Desde</dt>
-                      <dd>{service.priceFrom}</dd>
-                    </div>
-                  ) : null}
-                  {service.delivery ? (
-                    <div>
-                      <dt>Entrega</dt>
-                      <dd>{service.delivery}</dd>
-                    </div>
-                  ) : null}
-                </dl>
-              ) : (
-                <p className="package-terms muted">
-                  Te digo precio y tiempo de entrega por WhatsApp, según lo que necesites.
-                </p>
-              )}
+              <PackageTerms
+                priceFromCop={service.priceFromCop}
+                delivery={service.delivery}
+                priceNote={service.priceNote}
+              />
               <footer className="package-actions">
                 <a
                   href={whatsappLink(service.message)}
@@ -66,6 +52,7 @@ export function Services() {
             </article>
           ))}
         </div>
+        <p className="muted packages-note">{PRICING_NOTE}.</p>
       </div>
     </section>
   );

@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { getBaseUrl } from '@/utils/Helpers';
 import { findCase } from './caseStudies';
 import type { ServiceSlug } from './constants';
-import { getService, PROCESS_STEPS, whatsappLink } from './constants';
+import { getService, PROCESS_STEPS, serviceOffer, whatsappLink } from './constants';
 import { Footer } from './Footer';
 import { HexagonBackground } from './HexagonBackground';
+import { PackageTerms } from './PackageTerms';
 import { SubpageHeader } from './SubpageHeader';
 import { WhatsAppButton } from './WhatsAppButton';
 
@@ -54,6 +55,7 @@ export function ServiceLanding(props: { slug: ServiceSlug }) {
       { '@type': 'City', name: 'Cali' },
       { '@type': 'Country', name: 'Colombia' },
     ],
+    offers: serviceOffer(service),
   };
 
   return (
@@ -91,26 +93,11 @@ export function ServiceLanding(props: { slug: ServiceSlug }) {
                 <li key={line}>{line}</li>
               ))}
             </ul>
-            {service.priceFrom || service.delivery ? (
-              <dl className="package-terms">
-                {service.priceFrom ? (
-                  <div>
-                    <dt>Desde</dt>
-                    <dd>{service.priceFrom}</dd>
-                  </div>
-                ) : null}
-                {service.delivery ? (
-                  <div>
-                    <dt>Entrega</dt>
-                    <dd>{service.delivery}</dd>
-                  </div>
-                ) : null}
-              </dl>
-            ) : (
-              <p className="muted">
-                Te digo precio y tiempo de entrega por WhatsApp, según lo que necesites.
-              </p>
-            )}
+            <PackageTerms
+              priceFromCop={service.priceFromCop}
+              delivery={service.delivery}
+              priceNote={service.priceNote}
+            />
           </section>
           <section className="wrap subpage-section">
             <h2>Cómo trabajamos</h2>

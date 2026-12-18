@@ -94,13 +94,26 @@
 }
 .portfolio-root .package-terms {
   grid-row: 4;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
   align-self: end;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
   font-size: 0.9rem;
+}
+.portfolio-root .package-terms dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+.portfolio-root .package-terms-note {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-wrap: pretty;
+}
+.portfolio-root .packages-note {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  text-wrap: pretty;
 }
 .portfolio-root .package-terms dt {
   color: var(--muted);

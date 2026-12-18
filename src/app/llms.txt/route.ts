@@ -1,5 +1,11 @@
 import { CASES } from '@/components/portfolio/caseStudies';
-import { PHONE_E164, SERVICES, WHATSAPP_URL } from '@/components/portfolio/constants';
+import {
+  formatPriceFrom,
+  PHONE_E164,
+  PRICING_NOTE,
+  SERVICES,
+  WHATSAPP_URL,
+} from '@/components/portfolio/constants';
 import { EDU, EXPERIENCE, SKILLS } from '@/components/portfolio/data';
 import { getBaseUrl } from '@/utils/Helpers';
 
@@ -15,10 +21,11 @@ import { getBaseUrl } from '@/utils/Helpers';
 export function GET() {
   const baseUrl = getBaseUrl();
 
-  const services = SERVICES.map(
-    (service) =>
-      `### ${service.name}\n${service.desc}\nIncluye: ${service.includes.join('; ')}.\nPágina: ${baseUrl}/${service.slug}`,
-  ).join('\n\n');
+  const services = SERVICES.map((service) => {
+    const note = service.priceNote ? ` ${service.priceNote}.` : '';
+    const terms = `Precio: desde ${formatPriceFrom(service.priceFromCop)}. Entrega: ${service.delivery}.${note}`;
+    return `### ${service.name}\n${service.desc}\nIncluye: ${service.includes.join('; ')}.\n${terms}\nPágina: ${baseUrl}/${service.slug}`;
+  }).join('\n\n');
 
   const skills = SKILLS.map((group) => `- **${group.cat}**: ${group.items.join(', ')}`).join('\n');
 
@@ -58,6 +65,8 @@ Trabaja con especificaciones antes del código, mediante Spec-Driven Development
 Ofrece tres paquetes para negocios de Cali y del resto de Colombia, y toma proyectos en remoto para Estados Unidos y España. La vía de contacto más rápida es WhatsApp al ${PHONE_E164}; normalmente responde el mismo día.
 
 ${services}
+
+${PRICING_NOTE}.
 
 ## Habilidades técnicas
 

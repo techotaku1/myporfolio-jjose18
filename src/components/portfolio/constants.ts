@@ -55,10 +55,12 @@ type Service = {
   /** One sentence on who the package is for and what it solves. */
   desc: string;
   includes: readonly string[];
-  /** "Desde" price shown on the package. Null until the owner sets it. */
-  priceFrom: string | null;
-  /** Delivery time shown on the package. Null until the owner sets it. */
-  delivery: string | null;
+  /** Lowest price of the package, in Colombian pesos. Shown as "Desde" and sent as `minPrice`. */
+  priceFromCop: number;
+  /** Delivery time, counted from when the client sends texts and photos. */
+  delivery: string;
+  /** Cost kept out of the price, shown under it. Null when there is none. */
+  priceNote: string | null;
   /** Prefilled WhatsApp text for this package. */
   message: string;
   /** H1 of the service page, written for the search the page answers. */
@@ -86,8 +88,9 @@ export const SERVICES: readonly Service[] = [
       'Título y descripción preparados para Google',
       'Publicada en internet y funcionando',
     ],
-    priceFrom: null,
-    delivery: null,
+    priceFromCop: 850_000,
+    delivery: '7 a 10 días hábiles',
+    priceNote: null,
     message: 'Hola Jose David, quiero cotizar una landing page para mi negocio.',
     headline: 'Landing pages que llevan a tus clientes directo a WhatsApp',
     intro:
@@ -113,8 +116,9 @@ export const SERVICES: readonly Service[] = [
       'Datos de tu negocio preparados para Google',
       'Diseño que se ve bien en el celular y en el computador',
     ],
-    priceFrom: null,
-    delivery: null,
+    priceFromCop: 1_700_000,
+    delivery: '3 a 4 semanas',
+    priceNote: null,
     message: 'Hola Jose David, quiero cotizar una página web completa para mi negocio.',
     headline: 'Páginas web para negocios en Cali',
     intro:
@@ -139,8 +143,9 @@ export const SERVICES: readonly Service[] = [
       'Pruebas con casos reales de tu negocio',
       'Guía corta para que tú o tu equipo lo usen',
     ],
-    priceFrom: null,
-    delivery: null,
+    priceFromCop: 1_200_000,
+    delivery: '1 a 2 semanas',
+    priceNote: 'Lo que Meta cobra por los mensajes de WhatsApp va aparte',
     message: 'Hola Jose David, quiero automatizar la atención por WhatsApp de mi negocio.',
     headline: 'Automatización de WhatsApp para tu negocio',
     intro:
@@ -156,6 +161,37 @@ export const SERVICES: readonly Service[] = [
     relatedCases: [],
   },
 ];
+
+/** Caveat shown once under the packages: when delivery starts and how the final price is set. */
+export const PRICING_NOTE =
+  'Los tiempos cuentan desde que me envías textos y fotos. El precio final depende de lo que necesites; te lo confirmo por WhatsApp';
+
+/**
+ * Formats a price in Colombian pesos the way the site shows it.
+ * @param cop - Amount in pesos, without decimals.
+ * @returns The amount with dot thousands separators, e.g. `$850.000 COP`.
+ */
+export function formatPriceFrom(cop: number) {
+  const digits = String(Math.trunc(cop)).replaceAll(/\B(?=(?:\d{3})+$)/gu, '.');
+  return `$${digits} COP`;
+}
+
+/**
+ * Builds the schema.org `Offer` of a package, carrying its lowest price.
+ * @param service - The package.
+ * @returns An `Offer` whose price specification holds `minPrice` in COP.
+ */
+export function serviceOffer(service: Pick<Service, 'priceFromCop'>) {
+  return {
+    '@type': 'Offer',
+    priceCurrency: 'COP',
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      minPrice: service.priceFromCop,
+      priceCurrency: 'COP',
+    },
+  };
+}
 
 /** How a project goes, from the first message to the published page. */
 export const PROCESS_STEPS = [
