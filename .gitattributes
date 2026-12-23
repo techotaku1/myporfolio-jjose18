@@ -1,0 +1,2 @@
+# Scripts run on Ubuntu (CI and cloud sessions), so they keep LF everywhere.
+*.sh text eol=lf
