@@ -21,3 +21,14 @@ pre-commit:
     - name: knip
       run: npm run check:deps
       glob: '*'
+    - name: typecheck
+      run: npm run check:types
+      glob:
+        - '**/*.js'
+        - '**/*.jsx'
+        - '**/*.ts'
+        - '**/*.tsx'
+        - '**/*.mts'
+        - '**/*.cts'
+        - 'tsconfig.json'
+        - 'package.json'
