@@ -24,6 +24,19 @@ export default defineConfig({
         },
       },
       {
+        // The real pages, served by Next and read over HTTP.
+        extends: true,
+        test: {
+          name: 'acceptance',
+          include: ['tests/acceptance/**/*.test.ts'],
+          environment: 'node',
+          // Set the address to test a running server, such as a production build.
+          globalSetup: process.env.ACCEPTANCE_URL ? [] : './tests/acceptance/start-site.ts',
+          // The first request to each route compiles it.
+          testTimeout: 60_000,
+        },
+      },
+      {
         extends: true,
         test: {
           name: 'ui',

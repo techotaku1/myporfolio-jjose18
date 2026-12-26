@@ -16,7 +16,8 @@ Spanish-language portfolio of a freelance web developer in Cali, Colombia. Its j
 
 ## Checks
 
-- `bash scripts/check.sh` runs lint, types, knip and the tests in under a minute and needs no secrets or database. A change is done when it passes. CI runs it on every push to `main` and on pull requests.
+- `bash scripts/check.sh` runs lint, types, knip and the tests in one to three minutes and needs no secrets or database. A change is done when it passes. CI runs it on every push to `main` and on pull requests.
+- `tests/acceptance/` reads the real pages over HTTP and holds what must not break: the WhatsApp number, prices, contact form, metadata and crawler files. It writes those values out instead of importing them, so when one fails, fix the app. Change the test only when the owner asked for a new value.
 - The `verify` skill shows how to run the site and look at it. Use it for anything a visitor would notice.
 - Run a single test file with `DATABASE_URL=postgresql://unused:unused@localhost:1/unused npx vitest run <file>`. `src/libs/Env.ts` refuses to load without that variable, even when nothing connects. Pass it on the command line, never in a file.
 - Run `check:deps` without `DATABASE_URL`, as the pre-commit hook does. With it, knip loads `next.config.ts` and rejects an `ignore` entry the hook needs.
