@@ -52,7 +52,13 @@ local
 
 # AI tooling skills (installed via skills-lock.json, not part of the app)
 .agents/
-.claude/
+# Claude Code: only what every clone and cloud session needs is shared
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/verify/
 
 # vercel
 .vercel

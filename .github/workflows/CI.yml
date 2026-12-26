@@ -15,6 +15,29 @@ env:
   DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
 
 jobs:
+  # The same script Claude runs before it stops: lint, types, unused code and
+  # tests. It needs no secrets. This job has no `if:`, because GitHub counts a
+  # skipped required job as passed.
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # The script installs the dependencies itself, as in a fresh clone.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.x
+          cache: npm
+
+      - run: bash scripts/check.sh
+
   build:
     strategy:
       matrix:
@@ -82,12 +105,6 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
 
-      - name: Linter
-        run: npx next typegen && npm run lint
-
-      - name: Check dependencies
-        run: npm run check:deps
-
       - name: I18n check
         run: npm run check:i18n
 
@@ -111,7 +128,7 @@ jobs:
       - name: Run unit tests
         uses: docker://mcr.microsoft.com/playwright:v1.60.0
         with:
-          args: npm run test -- --coverage
+          args: npm run test -- --project unit --project ui --coverage
 
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v6

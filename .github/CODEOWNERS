@@ -1,0 +1,44 @@
+# Changes to these files need a review from the owner once the rules on `main`
+# require code owner review. Keep this list to what decides whether a change
+# passes, and to the paths where a mistake loses clients, writes to the
+# database or drops the site from Google.
+
+# What decides if a change passes
+/.github/                @techotaku1
+/.claude/                @techotaku1
+/CLAUDE.md               @techotaku1
+/REVIEW.md               @techotaku1
+/scripts/                @techotaku1
+/tests/                  @techotaku1
+/package.json            @techotaku1
+/package-lock.json       @techotaku1
+/tsconfig.json           @techotaku1
+/vitest.config.ts        @techotaku1
+/playwright.config.ts    @techotaku1
+/oxlint.config.ts        @techotaku1
+/oxfmt.config.ts         @techotaku1
+/knip.config.ts          @techotaku1
+/lefthook.yml            @techotaku1
+
+# Production configuration, routing and data
+/next.config.ts          @techotaku1
+/vercel.json             @techotaku1
+/checkly.config.ts       @techotaku1
+/drizzle.config.ts       @techotaku1
+/migrations/             @techotaku1
+/src/proxy.ts            @techotaku1
+/src/libs/               @techotaku1
+/src/models/             @techotaku1
+/src/app/api/            @techotaku1
+
+# Contact details, prices and cases
+/src/components/portfolio/constants.ts    @techotaku1
+/src/components/portfolio/caseStudies.ts  @techotaku1
+
+# What search engines read
+/src/utils/AppConfig.ts  @techotaku1
+/src/app/robots.ts       @techotaku1
+/src/app/sitemap.ts      @techotaku1
+/src/app/llms.txt/       @techotaku1
+# CODEOWNERS has no way to write the brackets in `[locale]`.
+/src/app/*/layout.tsx    @techotaku1
