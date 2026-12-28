@@ -164,7 +164,7 @@ export const LimelightNav = (props: LimelightNavProps) => {
         } ${limelightClassName ?? ''}`}
         style={{ left: '-999px' }}
       >
-        <div className="pointer-events-none absolute top-[5px] left-[-30%] h-14 w-[160%] bg-gradient-to-b from-[var(--primary-line)] to-transparent [clip-path:polygon(5%_100%,25%_0,75%_0,95%_100%)]" />
+        <div className="pointer-events-none absolute top-[5px] left-[-30%] h-14 w-[160%] bg-linear-to-b from-[var(--primary-line)] to-transparent [clip-path:polygon(5%_100%,25%_0,75%_0,95%_100%)]" />
       </div>
     </nav>
   );
