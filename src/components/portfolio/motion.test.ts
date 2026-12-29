@@ -11,15 +11,27 @@ import {
 describe('motion', () => {
   describe(parseCountTarget, () => {
     it('reads the number and keeps a trailing suffix', () => {
-      expect(parseCountTarget('92%')).toStrictEqual({ value: 92, suffix: '%', pad: 0 });
+      expect(parseCountTarget('92%')).toStrictEqual({
+        value: 92,
+        suffix: '%',
+        pad: 0,
+      });
     });
 
     it('records zero padding when the number has a leading zero', () => {
-      expect(parseCountTarget('03')).toStrictEqual({ value: 3, suffix: '', pad: 2 });
+      expect(parseCountTarget('03')).toStrictEqual({
+        value: 3,
+        suffix: '',
+        pad: 2,
+      });
     });
 
     it('ignores surrounding whitespace', () => {
-      expect(parseCountTarget('  78% ')).toStrictEqual({ value: 78, suffix: '%', pad: 0 });
+      expect(parseCountTarget('  78% ')).toStrictEqual({
+        value: 78,
+        suffix: '%',
+        pad: 0,
+      });
     });
 
     it('returns null for text without a leading number', () => {

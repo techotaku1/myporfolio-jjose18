@@ -88,7 +88,13 @@ export const SKILLS: SkillGroup[] = [
   },
   {
     cat: 'Backend',
-    items: ['FastAPI (Python)', 'Neon · Postgres', 'Drizzle ORM', 'SQLite', 'AWS S3'],
+    items: [
+      'FastAPI (Python)',
+      'Neon · Postgres',
+      'Drizzle ORM',
+      'SQLite',
+      'AWS S3',
+    ],
   },
   {
     cat: 'IA & Ops',
@@ -125,7 +131,12 @@ export const TECH_BADGES: TechBadge[] = [
   { label: 'Gemini', icon: 'file-type-gemini.svg' },
 ];
 
-export type ExperienceEntry = { when: string; role: string; org: string; points: string[] };
+export type ExperienceEntry = {
+  when: string;
+  role: string;
+  org: string;
+  points: string[];
+};
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
@@ -143,7 +154,10 @@ export const EXPERIENCE: ExperienceEntry[] = [
     when: '2024',
     role: 'Desarrollador Web Freelancer',
     org: 'Independiente',
-    points: ['Aplicaciones web con React y Next.js.', 'Soluciones backend con AWS y SQLite.'],
+    points: [
+      'Aplicaciones web con React y Next.js.',
+      'Soluciones backend con AWS y SQLite.',
+    ],
   },
   {
     when: '2023 — Actualidad',

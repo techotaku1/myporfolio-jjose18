@@ -21,7 +21,9 @@ export const PAGES = [
  * @returns The raw response.
  */
 export const request = async (path: string) =>
-  await fetch(new URL(path, process.env.ACCEPTANCE_URL), { redirect: 'manual' });
+  await fetch(new URL(path, process.env.ACCEPTANCE_URL), {
+    redirect: 'manual',
+  });
 
 const decode = (html: string) =>
   html
@@ -36,19 +38,26 @@ const fetchPage = async (path: string) => {
   const html = await response.text();
   const text = decode(
     html
-      .replaceAll(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/gu, ' ')
+      .replaceAll(
+        /<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/gu,
+        ' '
+      )
       // React separates neighbouring strings with an empty comment.
       .replaceAll('<!-- -->', '')
-      .replaceAll(/<[^>]+>/gu, ' '),
+      .replaceAll(/<[^>]+>/gu, ' ')
   ).replaceAll(/\s+/gu, ' ');
 
   return {
     status: response.status,
     html,
     text,
-    links: (html.match(/(?<=<a\b[^>]*\shref=")[^"]*/gu) ?? []).map((link) => decode(link)),
+    links: (html.match(/(?<=<a\b[^>]*\shref=")[^"]*/gu) ?? []).map((link) =>
+      decode(link)
+    ),
     structuredData: (
-      html.match(/(?<=<script type="application\/ld\+json">)[\s\S]*?(?=<\/script>)/gu) ?? []
+      html.match(
+        /(?<=<script type="application\/ld\+json">)[\s\S]*?(?=<\/script>)/gu
+      ) ?? []
     ).flatMap((json) => {
       const data: Node & { '@graph'?: Node[] } = JSON.parse(json);
       return data['@graph'] ?? [data];
@@ -79,7 +88,7 @@ export const loadPage = async (path: string) => {
 export const readTag = (html: string, name: string) => {
   const value = new RegExp(
     `(?<=<(?:meta|link) (?:name|property|rel)="${name}" (?:content|href)=")[^"]*`,
-    'u',
+    'u'
   );
   return decode(value.exec(html)?.[0] ?? '');
 };

@@ -12,7 +12,9 @@ export function Experience() {
             </h2>
             <div className="rule" style={{ marginTop: '1rem' }} />
           </div>
-          <p className="muted sub">Experiencia profesional y formación académica.</p>
+          <p className="muted sub">
+            Experiencia profesional y formación académica.
+          </p>
         </div>
         <div className="timeline">
           {EXPERIENCE.map((e) => (

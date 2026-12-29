@@ -22,7 +22,9 @@ export function PackageTerms(props: {
           <dd>{props.delivery}</dd>
         </div>
       </dl>
-      {props.priceNote ? <p className="package-terms-note">{props.priceNote}.</p> : null}
+      {props.priceNote ? (
+        <p className="package-terms-note">{props.priceNote}.</p>
+      ) : null}
     </div>
   );
 }

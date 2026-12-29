@@ -21,7 +21,9 @@ describe.each(PAGES)('the metadata at %s', (path) => {
 
     expect(html).toMatch(/<title>[^<]{10,}<\/title>/u);
     expect(readTag(html, 'description').length).toBeGreaterThan(50);
-    expect(readTag(html, 'canonical')).toBe(path === '/' ? origin : `${origin}${path}`);
+    expect(readTag(html, 'canonical')).toBe(
+      path === '/' ? origin : `${origin}${path}`
+    );
     // All the copy is in Spanish. Announcing translations would be duplicate content.
     expect(html).not.toMatch(/hreflang/iu);
   });
@@ -31,7 +33,7 @@ describe.each(PAGES)('the metadata at %s', (path) => {
 
     expect(html).not.toMatch(/noindex/iu);
     expect(readTag(html, 'google-site-verification')).toBe(
-      'AGpNPOb2L1Z4p1pOdNGsInrVPMiVKBk020FAa0TxGV0',
+      'AGpNPOb2L1Z4p1pOdNGsInrVPMiVKBk020FAa0TxGV0'
     );
   });
 });
@@ -48,7 +50,9 @@ describe('the home page', () => {
 
   it('tells search engines how to reach the business', async () => {
     const { structuredData } = await loadPage('/');
-    const business = structuredData.find((node) => node['@type'] === 'ProfessionalService');
+    const business = structuredData.find(
+      (node) => node['@type'] === 'ProfessionalService'
+    );
 
     expect(business).toMatchObject({
       telephone: '+573241149554',
@@ -68,7 +72,9 @@ describe('crawler files', () => {
     for (const crawler of ['*', 'GPTBot', 'ClaudeBot', 'PerplexityBot']) {
       expect(robots).toContain(`User-Agent: ${crawler}\n`);
     }
-    expect(new Set(robots.match(/^Disallow:.*$/gmu))).toStrictEqual(new Set(['Disallow: /api/']));
+    expect(new Set(robots.match(/^Disallow:.*$/gmu))).toStrictEqual(
+      new Set(['Disallow: /api/'])
+    );
     expect(robots).toContain(`Sitemap: ${origin}/sitemap.xml`);
   });
 
@@ -80,7 +86,9 @@ describe('crawler files', () => {
     const images = sitemap.match(/(?<=<image:loc>)[^<]+/gu) ?? [];
 
     expect(pages.toSorted()).toStrictEqual(
-      PAGES.map((path) => (path === '/' ? origin : `${origin}${path}`)).toSorted(),
+      PAGES.map((path) =>
+        path === '/' ? origin : `${origin}${path}`
+      ).toSorted()
     );
     expect(images.length).toBeGreaterThan(0);
 
@@ -88,7 +96,7 @@ describe('crawler files', () => {
       images.map(async (image) => {
         const file = await request(new URL(image).pathname);
         return file.status;
-      }),
+      })
     );
     expect(new Set(statuses)).toStrictEqual(new Set([200]));
   });
@@ -98,7 +106,9 @@ describe('crawler files', () => {
     const response = await request('/llms.txt');
     const body = await response.text();
 
-    expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8');
+    expect(response.headers.get('content-type')).toBe(
+      'text/plain; charset=utf-8'
+    );
     expect(body).toContain(`${WHATSAPP}?text=`);
     expect(body).toContain(PROFILE.email);
     for (const path of PAGES) {

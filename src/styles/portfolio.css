@@ -124,9 +124,12 @@
   --primary-soft: oklch(0.88 0.2 120 / 0.1);
   --primary-line: oklch(0.88 0.2 120 / 0.3);
 
-  --font-sans: var(--font-portfolio-sans), 'Space Grotesk', system-ui, sans-serif;
-  --font-mono: var(--font-portfolio-mono), 'JetBrains Mono', ui-monospace, monospace;
-  --font-display: var(--font-portfolio-display), 'Inter Tight', system-ui, sans-serif;
+  --font-sans:
+    var(--font-portfolio-sans), 'Space Grotesk', system-ui, sans-serif;
+  --font-mono:
+    var(--font-portfolio-mono), 'JetBrains Mono', ui-monospace, monospace;
+  --font-display:
+    var(--font-portfolio-display), 'Inter Tight', system-ui, sans-serif;
 
   --max: 1240px;
   --pad: clamp(1.25rem, 4vw, 3rem);
@@ -358,7 +361,11 @@ html {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 75% 30%, var(--primary-soft), transparent 45%);
+  background: radial-gradient(
+    circle at 75% 30%,
+    var(--primary-soft),
+    transparent 45%
+  );
   opacity: 0.5;
   mask-image: radial-gradient(circle at 60% 40%, black, transparent 80%);
 }
@@ -1048,11 +1055,12 @@ html {
 }
 @keyframes portfolio-orbit {
   0% {
-    transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * -1px))
-      rotate(calc(var(--angle) * -1deg));
+    transform: rotate(calc(var(--angle) * 1deg))
+      translateY(calc(var(--radius) * -1px)) rotate(calc(var(--angle) * -1deg));
   }
   100% {
-    transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * -1px))
+    transform: rotate(calc(var(--angle) * 1deg + 360deg))
+      translateY(calc(var(--radius) * -1px))
       rotate(calc((var(--angle) * -1deg) - 360deg));
   }
 }

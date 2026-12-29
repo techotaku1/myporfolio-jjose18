@@ -38,7 +38,13 @@ export function OrbitingCircles(props: OrbitingCirclesProps) {
           }}
           aria-hidden="true"
         >
-          <circle cx="50%" cy="50%" r={radius} fill="none" className="orbit-ring" />
+          <circle
+            cx="50%"
+            cy="50%"
+            r={radius}
+            fill="none"
+            className="orbit-ring"
+          />
         </svg>
       )}
       {items.map((child, index) => {

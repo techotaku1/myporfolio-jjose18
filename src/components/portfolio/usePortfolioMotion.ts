@@ -40,7 +40,7 @@ function playHeroEntrance(scope: HTMLElement) {
       bar,
       { scaleX: 0 },
       { scaleX: 1, duration: 1.2, ease: 'power2.out' },
-      `stats+=${i * 0.12}`,
+      `stats+=${i * 0.12}`
     );
   }
 
@@ -61,7 +61,7 @@ function playHeroEntrance(scope: HTMLElement) {
           el.textContent = formatCount(count.value, target);
         },
       },
-      `stats+=${i * 0.12}`,
+      `stats+=${i * 0.12}`
     );
   }
 
@@ -97,18 +97,33 @@ function revealSectionHeads(scope: HTMLElement) {
       wordsClass: 'split-word',
       tag: 'span',
     });
-    const subWords = sub ? SplitText.create(sub, { type: 'words', tag: 'span' }).words : [];
+    const subWords = sub
+      ? SplitText.create(sub, { type: 'words', tag: 'span' }).words
+      : [];
 
     const tl = gsap.timeline({
       defaults: { ease: 'power2.out' },
-      scrollTrigger: { trigger: head, start: 'top 92%', end: 'clamp(top 45%)', scrub: 0.8 },
+      scrollTrigger: {
+        trigger: head,
+        start: 'top 92%',
+        end: 'clamp(top 45%)',
+        scrub: 0.8,
+      },
     });
 
     tl.to(q('.eyebrow'), { opacity: 1, y: 0, duration: 0.4 })
       .from(split.words, { yPercent: 140, duration: 0.6, stagger: 0.1 }, '<0.1')
-      .to(q('.rule'), { scaleX: 1, duration: 0.6, ease: 'power1.inOut' }, '<0.2')
+      .to(
+        q('.rule'),
+        { scaleX: 1, duration: 0.6, ease: 'power1.inOut' },
+        '<0.2'
+      )
       .to(q('.sub'), { opacity: 1, y: 0, duration: 0.3 }, '<0.1')
-      .from(subWords, { opacity: 0.12, duration: 0.3, stagger: 0.03, ease: 'none' }, '<');
+      .from(
+        subWords,
+        { opacity: 0.12, duration: 0.3, stagger: 0.03, ease: 'none' },
+        '<'
+      );
 
     // The `from` tween has already pushed the words below their masks, so showing the
     // title now reveals nothing until the page scrolls.
@@ -126,10 +141,18 @@ const ASSEMBLE_SHIFT = { share: 0.1, max: 140, rise: 72 };
  */
 function assembleOffset(block: HTMLElement) {
   // GSAP writes the offset as `<number>px`; an unset property reads as '' and coerces to 0.
-  const shiftedBy = Number(block.style.getPropertyValue('--assemble-x').replace('px', '')) || 0;
+  const shiftedBy =
+    Number(block.style.getPropertyValue('--assemble-x').replace('px', '')) || 0;
   const rect = block.getBoundingClientRect();
-  const side = assembleSide(rect.left - shiftedBy, rect.width, window.innerWidth);
-  const shift = Math.min(ASSEMBLE_SHIFT.max, window.innerWidth * ASSEMBLE_SHIFT.share);
+  const side = assembleSide(
+    rect.left - shiftedBy,
+    rect.width,
+    window.innerWidth
+  );
+  const shift = Math.min(
+    ASSEMBLE_SHIFT.max,
+    window.innerWidth * ASSEMBLE_SHIFT.share
+  );
 
   if (side === 'bottom') {
     return { x: 0, y: ASSEMBLE_SHIFT.rise };
@@ -166,7 +189,7 @@ function assembleBlocks(scope: HTMLElement) {
           scrub: 0.6,
           invalidateOnRefresh: true,
         },
-      },
+      }
     );
   }
 }
@@ -188,7 +211,9 @@ export function usePortfolioMotion(root: RefObject<HTMLElement | null>) {
 
       mm.add(MOTION_OK, () => {
         // Created first: the hero sits at the top of the page. Pages without one skip it.
-        const restoreHero = scope.querySelector('.hero') ? playHeroEntrance(scope) : undefined;
+        const restoreHero = scope.querySelector('.hero')
+          ? playHeroEntrance(scope)
+          : undefined;
         revealSectionHeads(scope);
         // CSS hides `.reveal` under the same query, so content stays visible without
         // JavaScript or with reduced motion.
@@ -197,6 +222,6 @@ export function usePortfolioMotion(root: RefObject<HTMLElement | null>) {
         return restoreHero;
       });
     },
-    { scope: root },
+    { scope: root }
   );
 }

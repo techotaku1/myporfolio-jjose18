@@ -19,7 +19,8 @@ export const SITE_URL = 'https://josedavid-portfolio.vercel.app';
  * The DNS record uses a different token and a `google-site-verification=`
  * prefix. This constant holds the bare HTML-tag token only.
  */
-export const GOOGLE_SITE_VERIFICATION = 'AGpNPOb2L1Z4p1pOdNGsInrVPMiVKBk020FAa0TxGV0';
+export const GOOGLE_SITE_VERIFICATION =
+  'AGpNPOb2L1Z4p1pOdNGsInrVPMiVKBk020FAa0TxGV0';
 
 /**
  * Date the public copy last changed, in ISO form.

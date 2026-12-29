@@ -11,7 +11,9 @@ export const contentType = 'image/png';
  * @returns The generated 1200x630 Open Graph image response.
  */
 export default function OpengraphImage() {
-  const avatar = readFileSync(path.join(process.cwd(), 'public/pic_profile_avatar.jpg'));
+  const avatar = readFileSync(
+    path.join(process.cwd(), 'public/pic_profile_avatar.jpg')
+  );
   const avatarUri = `data:image/jpeg;base64,${avatar.toString('base64')}`;
 
   return new ImageResponse(
@@ -23,7 +25,8 @@ export default function OpengraphImage() {
         flexDirection: 'column',
         justifyContent: 'center',
         padding: '80px',
-        background: 'linear-gradient(135deg, #0a0b10 0%, #111827 55%, #0a0b10 100%)',
+        background:
+          'linear-gradient(135deg, #0a0b10 0%, #111827 55%, #0a0b10 100%)',
         color: '#f8fafc',
         fontFamily: 'sans-serif',
       }}
@@ -34,10 +37,16 @@ export default function OpengraphImage() {
           width={132}
           height={132}
           alt=""
-          style={{ borderRadius: '50%', border: '4px solid #38bdf8', objectFit: 'cover' }}
+          style={{
+            borderRadius: '50%',
+            border: '4px solid #38bdf8',
+            objectFit: 'cover',
+          }}
         />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 58, fontWeight: 700, letterSpacing: '-0.02em' }}>
+          <div
+            style={{ fontSize: 58, fontWeight: 700, letterSpacing: '-0.02em' }}
+          >
             Jose David Gonzalez
           </div>
           <div style={{ fontSize: 30, color: '#38bdf8', marginTop: 8 }}>
@@ -46,14 +55,29 @@ export default function OpengraphImage() {
         </div>
       </div>
 
-      <div style={{ fontSize: 30, color: '#cbd5e1', marginTop: 48, lineHeight: 1.4 }}>
-        React · Next.js · TypeScript · Python · FastAPI · Agentes, skills y subagentes de IA
+      <div
+        style={{
+          fontSize: 30,
+          color: '#cbd5e1',
+          marginTop: 48,
+          lineHeight: 1.4,
+        }}
+      >
+        React · Next.js · TypeScript · Python · FastAPI · Agentes, skills y
+        subagentes de IA
       </div>
 
-      <div style={{ display: 'flex', fontSize: 24, color: '#64748b', marginTop: 24 }}>
+      <div
+        style={{
+          display: 'flex',
+          fontSize: 24,
+          color: '#64748b',
+          marginTop: 24,
+        }}
+      >
         Cali, Colombia · Freelance remoto para Colombia, EE. UU. y España
       </div>
     </div>,
-    size,
+    size
   );
 }

@@ -19,9 +19,9 @@ export function Nav() {
   // center. Syncs with the DOM via IntersectionObserver — a genuine external
   // system.
   useEffect(() => {
-    const sections = SECTIONS.map((s) => document.querySelector(`#${s.id}`)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
+    const sections = SECTIONS.map((s) =>
+      document.querySelector(`#${s.id}`)
+    ).filter((el): el is HTMLElement => el !== null);
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -34,7 +34,7 @@ export function Nav() {
           }
         }
       },
-      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
     );
 
     for (const el of sections) {
@@ -50,7 +50,9 @@ export function Nav() {
     icon: s.icon,
     label: s.label,
     onClick: () => {
-      document.querySelector(`#${s.id}`)?.scrollIntoView({ behavior: 'smooth' });
+      document
+        .querySelector(`#${s.id}`)
+        ?.scrollIntoView({ behavior: 'smooth' });
     },
   }));
 

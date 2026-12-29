@@ -18,7 +18,8 @@ export function Contact() {
   const [failed, setFailed] = useState(false);
 
   const set =
-    (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    (key: keyof FormState) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const { value } = e.target;
       setForm((f) => ({ ...f, [key]: value }));
     };
@@ -66,12 +67,16 @@ export function Contact() {
       <div className="wrap contact-inner">
         <div className="contact-head reveal">
           <span className="eyebrow">CONTACTO</span>
-          <h2 className="display" style={{ fontSize: 'clamp(2rem,5vw,3rem)', margin: '0.75rem 0' }}>
+          <h2
+            className="display"
+            style={{ fontSize: 'clamp(2rem,5vw,3rem)', margin: '0.75rem 0' }}
+          >
             HABLEMOS
           </h2>
           <p className="muted">
-            ¿Quieres una página para tu negocio o dejar de responder lo mismo todos los días por
-            WhatsApp? Escríbeme por ahí: normalmente respondo el mismo día.
+            ¿Quieres una página para tu negocio o dejar de responder lo mismo
+            todos los días por WhatsApp? Escríbeme por ahí: normalmente respondo
+            el mismo día.
           </p>
           <a
             href={CONTACT_WHATSAPP}
@@ -85,7 +90,9 @@ export function Contact() {
           </a>
         </div>
         {sent ? (
-          <div className="form-ok">Mensaje enviado. Gracias, te respondo pronto a tu correo.</div>
+          <div className="form-ok">
+            Mensaje enviado. Gracias, te respondo pronto a tu correo.
+          </div>
         ) : (
           <form
             className="form-row reveal"
@@ -141,7 +148,8 @@ export function Contact() {
             </button>
             {failed && (
               <span className="err-msg" role="alert">
-                No se pudo enviar. Intenta de nuevo o escríbeme a {PROFILE.email}.
+                No se pudo enviar. Intenta de nuevo o escríbeme a{' '}
+                {PROFILE.email}.
               </span>
             )}
           </form>

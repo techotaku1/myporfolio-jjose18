@@ -31,13 +31,21 @@ const SERVICES = [
 ];
 
 const CASES = [
-  { path: '/proyectos/vitaly-skin-care', site: 'https://vitaly-skin-care.vercel.app' },
-  { path: '/proyectos/gold-lion-painting', site: 'https://lionpaintingservicesfl.com' },
+  {
+    path: '/proyectos/vitaly-skin-care',
+    site: 'https://vitaly-skin-care.vercel.app',
+  },
+  {
+    path: '/proyectos/gold-lion-painting',
+    site: 'https://lionpaintingservicesfl.com',
+  },
   { path: '/proyectos/artiefy', site: 'https://artiefy.com' },
 ];
 
 const readChats = (links: string[]) =>
-  links.filter((link) => /wa\.me|whatsapp\.com/iu.test(link)).map((link) => new URL(link));
+  links
+    .filter((link) => /wa\.me|whatsapp\.com/iu.test(link))
+    .map((link) => new URL(link));
 
 describe.each(PAGES)('the page at %s', (path) => {
   it('renders in Spanish with one main heading', async () => {
@@ -60,16 +68,22 @@ describe.each(PAGES)('the page at %s', (path) => {
   it('has no broken link to another page or file of the site', async () => {
     const { links } = await loadPage(path);
     const targets = [
-      ...new Set(links.filter((link) => link.startsWith('/')).map((link) => link.split('#')[0])),
+      ...new Set(
+        links
+          .filter((link) => link.startsWith('/'))
+          .map((link) => link.split('#')[0])
+      ),
     ];
     const answers = await Promise.all(
       targets.map(async (target) => {
         const response = await request(target ?? '');
         return { target, status: response.status };
-      }),
+      })
     );
 
-    expect(answers).toStrictEqual(targets.map((target) => ({ target, status: 200 })));
+    expect(answers).toStrictEqual(
+      targets.map((target) => ({ target, status: 200 }))
+    );
   });
 });
 
@@ -100,33 +114,38 @@ describe('the home page', () => {
         `mailto:${PROFILE.email}`,
         'https://github.com/techotaku1',
         'https://www.linkedin.com/in/jjose18/',
-      ]),
+      ])
     );
   });
 });
 
-describe.each(SERVICES)('the package at $path', ({ path, price, minPrice, delivery, message }) => {
-  it('shows visitors and search engines the same price', async () => {
-    const { text, structuredData } = await loadPage(path);
-    const service = structuredData.find((node) => node['@type'] === 'Service');
+describe.each(SERVICES)(
+  'the package at $path',
+  ({ path, price, minPrice, delivery, message }) => {
+    it('shows visitors and search engines the same price', async () => {
+      const { text, structuredData } = await loadPage(path);
+      const service = structuredData.find(
+        (node) => node['@type'] === 'Service'
+      );
 
-    expect(text).toContain(`Desde ${price}`);
-    expect(text).toContain(delivery);
-    expect(service).toMatchObject({
-      offers: { priceSpecification: { minPrice, priceCurrency: 'COP' } },
+      expect(text).toContain(`Desde ${price}`);
+      expect(text).toContain(delivery);
+      expect(service).toMatchObject({
+        offers: { priceSpecification: { minPrice, priceCurrency: 'COP' } },
+      });
     });
-  });
 
-  it('opens every chat with the message of that package', async () => {
-    const { links } = await loadPage(path);
-    const chats = readChats(links);
+    it('opens every chat with the message of that package', async () => {
+      const { links } = await loadPage(path);
+      const chats = readChats(links);
 
-    expect(chats.length).toBeGreaterThanOrEqual(3);
-    for (const chat of chats) {
-      expect(chat.searchParams.get('text')).toContain(message);
-    }
-  });
-});
+      expect(chats.length).toBeGreaterThanOrEqual(3);
+      for (const chat of chats) {
+        expect(chat.searchParams.get('text')).toContain(message);
+      }
+    });
+  }
+);
 
 describe.each(CASES)('the case at $path', ({ path, site }) => {
   it('links to the live site and offers a chat', async () => {
@@ -149,17 +168,22 @@ describe('the CV', () => {
 });
 
 describe('addresses that are not pages', () => {
-  it.each(['/no-existe', '/proyectos/no-existe', '/es'])('answers 404 at %s', async (path) => {
-    const response = await request(path);
+  it.each(['/no-existe', '/proyectos/no-existe', '/es'])(
+    'answers 404 at %s',
+    async (path) => {
+      const response = await request(path);
 
-    expect(response.status).toBe(404);
-  });
+      expect(response.status).toBe(404);
+    }
+  );
 
   // `en` is the routing locale the boilerplate left behind, not a translation.
   it('sends /en to the home, so it has one address', async () => {
     const response = await request('/en');
 
     expect(response.status).toBe(307);
-    expect(new URL(response.headers.get('location') ?? '', response.url).pathname).toBe('/');
+    expect(
+      new URL(response.headers.get('location') ?? '', response.url).pathname
+    ).toBe('/');
   });
 });

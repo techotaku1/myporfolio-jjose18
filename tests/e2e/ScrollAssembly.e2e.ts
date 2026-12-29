@@ -12,7 +12,7 @@ async function opacityOf(locator: Locator) {
  */
 async function startShiftOf(locator: Locator) {
   const shift = await locator.evaluate((el: HTMLElement) =>
-    el.style.getPropertyValue('--assemble-x'),
+    el.style.getPropertyValue('--assemble-x')
   );
   return shift === '' ? Number.NaN : Number(shift.replace('px', ''));
 }
@@ -26,15 +26,19 @@ test.describe('Scroll assembly', () => {
       await page.goto('/');
     });
 
-    test('holds project cards apart until the page scrolls to them', async ({ page }) => {
+    test('holds project cards apart until the page scrolls to them', async ({
+      page,
+    }) => {
       const cards = page.locator('#proyectos .card');
       // Wait for hydration: the offsets exist only once the motion hook has run.
-      await expect.poll(async () => await startShiftOf(cards.first())).not.toBeNaN();
+      await expect
+        .poll(async () => await startShiftOf(cards.first()))
+        .not.toBeNaN();
       const shifts = await Promise.all(
         Array.from(
           { length: await cards.count() },
-          async (_, i) => await startShiftOf(cards.nth(i)),
-        ),
+          async (_, i) => await startShiftOf(cards.nth(i))
+        )
       );
 
       expect(await opacityOf(cards.first())).toBeLessThan(0.1);
@@ -42,7 +46,9 @@ test.describe('Scroll assembly', () => {
       expect(shifts.some((x) => x > 0)).toBe(true);
     });
 
-    test('settles a card in place once it is scrolled into view', async ({ page }) => {
+    test('settles a card in place once it is scrolled into view', async ({
+      page,
+    }) => {
       const card = page.locator('#proyectos .card').first();
       await card.evaluate((el) => {
         el.scrollIntoView({ block: 'start' });
@@ -52,8 +58,12 @@ test.describe('Scroll assembly', () => {
       await expect.poll(async () => await startShiftOf(card)).toBe(0);
     });
 
-    test('keeps each section title readable while it is split', async ({ page }) => {
-      await expect(page.getByRole('heading', { name: 'DESARROLLO AGÉNTICO' })).toHaveCount(1);
+    test('keeps each section title readable while it is split', async ({
+      page,
+    }) => {
+      await expect(
+        page.getByRole('heading', { name: 'DESARROLLO AGÉNTICO' })
+      ).toHaveCount(1);
     });
   });
 
@@ -65,7 +75,7 @@ test.describe('Scroll assembly', () => {
       await page.goto('/');
 
       const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth,
+        () => document.documentElement.scrollWidth - window.innerWidth
       );
 
       expect(overflow).toBeLessThanOrEqual(0);

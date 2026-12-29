@@ -109,7 +109,9 @@ export const LimelightNav = (props: LimelightNavProps) => {
 
     if (limelight && activeItem) {
       const newLeft =
-        activeItem.offsetLeft + activeItem.offsetWidth / 2 - limelight.offsetWidth / 2;
+        activeItem.offsetLeft +
+        activeItem.offsetWidth / 2 -
+        limelight.offsetWidth / 2;
       limelight.style.left = `${newLeft}px`;
 
       if (!isReady) {

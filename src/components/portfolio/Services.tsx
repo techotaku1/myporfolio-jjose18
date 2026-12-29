@@ -15,8 +15,8 @@ export function Services() {
             <div className="rule" style={{ marginTop: '1rem' }} />
           </div>
           <p className="muted sub">
-            Elige el que más se parece a lo que necesitas. Si no estás seguro, escríbeme y lo
-            definimos juntos.
+            Elige el que más se parece a lo que necesitas. Si no estás seguro,
+            escríbeme y lo definimos juntos.
           </p>
         </div>
         <div className="packages">

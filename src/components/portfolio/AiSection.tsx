@@ -3,7 +3,8 @@ import { AiToolTabs } from './AiToolTabs';
 import { AI_TOOLS, METHODS } from './data';
 
 /** Where the pinned tabs replace the grid: wide screens with motion allowed. */
-const TABS_QUERY = '(min-width: 1024px) and (prefers-reduced-motion: no-preference)';
+const TABS_QUERY =
+  '(min-width: 1024px) and (prefers-reduced-motion: no-preference)';
 
 function subscribeTabsQuery(onChange: () => void) {
   const query = window.matchMedia(TABS_QUERY);
@@ -23,7 +24,11 @@ function getTabsServerSnapshot() {
 }
 
 export function AiSection() {
-  const tabbed = useSyncExternalStore(subscribeTabsQuery, getTabsSnapshot, getTabsServerSnapshot);
+  const tabbed = useSyncExternalStore(
+    subscribeTabsQuery,
+    getTabsSnapshot,
+    getTabsServerSnapshot
+  );
 
   return (
     <section className="sec ai divider" id="ia">
@@ -37,8 +42,9 @@ export function AiSection() {
             <div className="rule" style={{ marginTop: '1rem' }} />
           </div>
           <p className="muted sub">
-            Programo de forma nativa con IA: defino especificaciones, diseño skills y subagentes con
-            el contexto del proyecto y orquesto agentes que ejecutan, verifican e iteran.
+            Programo de forma nativa con IA: defino especificaciones, diseño
+            skills y subagentes con el contexto del proyecto y orquesto agentes
+            que ejecutan, verifican e iteran.
           </p>
         </div>
         {/* Stays mounted while hidden: the page-level assembly registered its cards at mount. */}

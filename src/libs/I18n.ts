@@ -19,7 +19,9 @@ export default getRequestConfig(async ({ locale: explicitLocale }) => {
   // is the source of truth: it is readable from any Server Component under the
   // root layout, which is what replaces the deprecated `setRequestLocale` calls.
   const requested = explicitLocale ?? (await localeParam());
-  const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
+  const locale = hasLocale(routing.locales, requested)
+    ? requested
+    : routing.defaultLocale;
 
   return {
     locale,

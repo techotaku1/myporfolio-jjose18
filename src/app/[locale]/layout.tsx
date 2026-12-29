@@ -20,9 +20,24 @@ export const metadata: Metadata = {
   verification: { google: GOOGLE_SITE_VERIFICATION },
   icons: [
     { rel: 'icon', type: 'image/svg+xml', url: '/user-icon-base.svg' },
-    { rel: 'icon', type: 'image/png', sizes: '32x32', url: '/api/icon?size=32' },
-    { rel: 'icon', type: 'image/png', sizes: '16x16', url: '/api/icon?size=16' },
-    { rel: 'icon', type: 'image/png', sizes: '192x192', url: '/api/icon?size=192' },
+    {
+      rel: 'icon',
+      type: 'image/png',
+      sizes: '32x32',
+      url: '/api/icon?size=32',
+    },
+    {
+      rel: 'icon',
+      type: 'image/png',
+      sizes: '16x16',
+      url: '/api/icon?size=16',
+    },
+    {
+      rel: 'icon',
+      type: 'image/png',
+      sizes: '192x192',
+      url: '/api/icon?size=192',
+    },
     { rel: 'apple-touch-icon', sizes: '180x180', url: '/api/icon?size=180' },
   ],
 };

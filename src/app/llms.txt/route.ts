@@ -27,19 +27,23 @@ export function GET() {
     return `### ${service.name}\n${service.desc}\nIncluye: ${service.includes.join('; ')}.\n${terms}\nPágina: ${baseUrl}/${service.slug}`;
   }).join('\n\n');
 
-  const skills = SKILLS.map((group) => `- **${group.cat}**: ${group.items.join(', ')}`).join('\n');
+  const skills = SKILLS.map(
+    (group) => `- **${group.cat}**: ${group.items.join(', ')}`
+  ).join('\n');
 
   const cases = CASES.map(
     (item) =>
-      `### ${item.name}\n${item.business} ${item.summary}\nRol: ${item.role}. Sitio en vivo: ${item.url}\nCaso: ${baseUrl}/proyectos/${item.slug}`,
+      `### ${item.name}\n${item.business} ${item.summary}\nRol: ${item.role}. Sitio en vivo: ${item.url}\nCaso: ${baseUrl}/proyectos/${item.slug}`
   ).join('\n\n');
 
   const experience = EXPERIENCE.map(
     (entry) =>
-      `### ${entry.role} — ${entry.org} (${entry.when})\n${entry.points.map((point) => `- ${point}`).join('\n')}`,
+      `### ${entry.role} — ${entry.org} (${entry.when})\n${entry.points.map((point) => `- ${point}`).join('\n')}`
   ).join('\n\n');
 
-  const education = EDU.map((entry) => `- ${entry.t} — ${entry.org} (${entry.yr})`).join('\n');
+  const education = EDU.map(
+    (entry) => `- ${entry.t} — ${entry.org} (${entry.yr})`
+  ).join('\n');
 
   const body = `# Jose David Gonzalez
 
@@ -99,7 +103,8 @@ El contenido de este sitio puede citarse en respuestas generadas por IA siempre 
   return new Response(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800',
+      'Cache-Control':
+        'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800',
     },
   });
 }

@@ -15,24 +15,25 @@ type MapMarker<M extends Marker> = Omit<M, 'lat' | 'lng'> & {
   y: number;
 };
 
-export type DottedMapProps<M extends Marker = Marker> = SVGProps<SVGSVGElement> & {
-  width?: number;
-  height?: number;
-  mapSamples?: number;
-  markers?: M[];
-  dotColor?: string;
-  markerColor?: string;
-  dotRadius?: number;
-  stagger?: boolean;
-  pulse?: boolean;
-  renderMarkerOverlay?: (args: {
-    marker: MapMarker<M>;
-    index: number;
-    x: number;
-    y: number;
-    r: number;
-  }) => ReactNode;
-};
+export type DottedMapProps<M extends Marker = Marker> =
+  SVGProps<SVGSVGElement> & {
+    width?: number;
+    height?: number;
+    mapSamples?: number;
+    markers?: M[];
+    dotColor?: string;
+    markerColor?: string;
+    dotRadius?: number;
+    stagger?: boolean;
+    pulse?: boolean;
+    renderMarkerOverlay?: (args: {
+      marker: MapMarker<M>;
+      index: number;
+      x: number;
+      y: number;
+      r: number;
+    }) => ReactNode;
+  };
 
 /** Stable default for an omitted `markers` prop, so the reference never changes. */
 const EMPTY_MARKERS: never[] = [];
@@ -128,7 +129,9 @@ export function DottedMap<M extends Marker = Marker>(props: DottedMapProps<M>) {
         const { y } = marker;
         const x = marker.x + offsetFor(y);
         const r = marker.size ?? dotRadius;
-        const shouldPulse = pulse ? marker.pulse !== false : marker.pulse === true;
+        const shouldPulse = pulse
+          ? marker.pulse !== false
+          : marker.pulse === true;
         const pulseTo = r * 2.8;
 
         return (
@@ -186,7 +189,13 @@ export function DottedMap<M extends Marker = Marker>(props: DottedMapProps<M>) {
               </g>
             ) : null}
 
-            {renderMarkerOverlay?.({ marker: { ...marker, x, y }, index, x, y, r })}
+            {renderMarkerOverlay?.({
+              marker: { ...marker, x, y },
+              index,
+              x,
+              y,
+              r,
+            })}
           </g>
         );
       })}

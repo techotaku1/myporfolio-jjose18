@@ -28,7 +28,9 @@ const stop = (server: ChildProcess) => {
   // macOS, but Windows would only end the parent and leave the port taken.
   if (process.platform === 'win32') {
     // Its exit code is ignored: it fails when a child ends before its turn.
-    spawnSync('taskkill', ['/PID', String(server.pid), '/T', '/F'], { stdio: 'ignore' });
+    spawnSync('taskkill', ['/PID', String(server.pid), '/T', '/F'], {
+      stdio: 'ignore',
+    });
   } else {
     server.kill('SIGTERM');
   }
@@ -49,7 +51,12 @@ export default async function startSite() {
   let output = '';
   const server = spawn(
     process.execPath,
-    [path.join(root, 'node_modules/next/dist/bin/next'), 'dev', '--port', String(port)],
+    [
+      path.join(root, 'node_modules/next/dist/bin/next'),
+      'dev',
+      '--port',
+      String(port),
+    ],
     {
       cwd: root,
       env: {
@@ -64,7 +71,7 @@ export default async function startSite() {
         NEXT_PUBLIC_SENTRY_DISABLED: 'true',
       },
       stdio: ['ignore', 'pipe', 'pipe'],
-    },
+    }
   );
   const collect = (chunk: Buffer) => {
     output += chunk.toString();
@@ -75,7 +82,9 @@ export default async function startSite() {
   const findAddress = async () => {
     // Next allows one dev server per folder and names the one that is running.
     // It serves this same code, so use it and leave it running.
-    const running = /(?<=already running[\s\S]*?Local:\s+)http:\/\/\S+/u.exec(output)?.[0];
+    const running = /(?<=already running[\s\S]*?Local:\s+)http:\/\/\S+/u.exec(
+      output
+    )?.[0];
     if (running) {
       return running;
     }

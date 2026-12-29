@@ -24,9 +24,10 @@ export function CvLanding() {
             <div className="wrap">
               <h1 className="display">Hoja de vida</h1>
               <p className="lead muted">
-                {PROFILE.name}, desarrollador full stack en Cali, Colombia. Trabajo con React,
-                Next.js, TypeScript y Python, y automatizo procesos con inteligencia artificial.
-                Disponible para trabajo remoto o para reubicarme en España o Estados Unidos.
+                {PROFILE.name}, desarrollador full stack en Cali, Colombia.
+                Trabajo con React, Next.js, TypeScript y Python, y automatizo
+                procesos con inteligencia artificial. Disponible para trabajo
+                remoto o para reubicarme en España o Estados Unidos.
               </p>
               <div className="hero-actions">
                 <a href={CV.href} download={CV.filename} className="btn">

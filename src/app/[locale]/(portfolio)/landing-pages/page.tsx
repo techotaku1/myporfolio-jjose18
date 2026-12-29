@@ -1,4 +1,7 @@
-import { ServiceLanding, serviceMetadata } from '@/components/portfolio/ServiceLanding';
+import {
+  ServiceLanding,
+  serviceMetadata,
+} from '@/components/portfolio/ServiceLanding';
 
 export const metadata = serviceMetadata('landing-pages');
 

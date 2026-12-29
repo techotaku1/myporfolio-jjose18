@@ -23,8 +23,8 @@ export function Skills() {
             <div className="rule" style={{ marginTop: '1rem' }} />
           </div>
           <p className="muted sub">
-            La tecnología detrás de tu página, para quien quiera el detalle. Si buscas mi hoja de
-            vida, está en <Link href="/cv">/cv</Link>.
+            La tecnología detrás de tu página, para quien quiera el detalle. Si
+            buscas mi hoja de vida, está en <Link href="/cv">/cv</Link>.
           </p>
         </div>
         <div className="skills-grid">
@@ -75,7 +75,12 @@ export function Skills() {
             <span className="orbit-center-title">IA_AGENTIC</span>
           </div>
           <OrbitingCircles radius={130} duration={18} iconSize={48}>
-            <img src="/skills-icon/claude.svg" alt="Claude" width={28} height={28} />
+            <img
+              src="/skills-icon/claude.svg"
+              alt="Claude"
+              width={28}
+              height={28}
+            />
             <img
               src="/skills-icon/openai-chatgpt.svg"
               alt="ChatGPT"
@@ -83,7 +88,12 @@ export function Skills() {
               height={28}
               className="icon-invert"
             />
-            <img src="/skills-icon/file-type-gemini.svg" alt="Gemini" width={28} height={28} />
+            <img
+              src="/skills-icon/file-type-gemini.svg"
+              alt="Gemini"
+              width={28}
+              height={28}
+            />
           </OrbitingCircles>
           <OrbitingCircles radius={195} duration={30} iconSize={48} reverse>
             <img
@@ -93,8 +103,18 @@ export function Skills() {
               height={28}
               className="icon-invert"
             />
-            <img src="/skills-icon/file-type-gemini.svg" alt="Gemini" width={28} height={28} />
-            <img src="/skills-icon/claude.svg" alt="Claude" width={28} height={28} />
+            <img
+              src="/skills-icon/file-type-gemini.svg"
+              alt="Gemini"
+              width={28}
+              height={28}
+            />
+            <img
+              src="/skills-icon/claude.svg"
+              alt="Claude"
+              width={28}
+              height={28}
+            />
           </OrbitingCircles>
         </div>
       </div>

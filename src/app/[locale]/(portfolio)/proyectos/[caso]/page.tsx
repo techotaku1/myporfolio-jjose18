@@ -17,7 +17,9 @@ export function generateStaticParams() {
   return CASES.map((item) => ({ caso: item.slug }));
 }
 
-export async function generateMetadata(props: CasePageProps): Promise<Metadata> {
+export async function generateMetadata(
+  props: CasePageProps
+): Promise<Metadata> {
   const { caso } = await props.params;
   const item = findCase(caso);
   if (!item) {
@@ -34,7 +36,14 @@ export async function generateMetadata(props: CasePageProps): Promise<Metadata> 
       url,
       title: `${item.name}: caso real | Jose David Gonzalez`,
       description: item.summary,
-      images: [{ url: `${BASE_URL}${item.image}`, width: 1280, height: 800, alt: item.imageAlt }],
+      images: [
+        {
+          url: `${BASE_URL}${item.image}`,
+          width: 1280,
+          height: 800,
+          alt: item.imageAlt,
+        },
+      ],
     },
   };
 }
@@ -58,7 +67,12 @@ export default async function CasePage(props: CasePageProps) {
             <h1 className="display">{item.name}</h1>
             <p className="lead muted">{item.summary}</p>
             <div className="hero-actions">
-              <a href={quote} className="btn" target="_blank" rel="noopener noreferrer">
+              <a
+                href={quote}
+                className="btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Quiero algo así
               </a>
               <a
@@ -80,7 +94,9 @@ export default async function CasePage(props: CasePageProps) {
               sizes="(min-width: 1240px) 1140px, 100vw"
               preload
             />
-            <figcaption className="muted">Captura de la página en vivo.</figcaption>
+            <figcaption className="muted">
+              Captura de la página en vivo.
+            </figcaption>
           </figure>
           <section className="wrap subpage-section">
             <h2>Qué se entregó</h2>
@@ -96,9 +112,15 @@ export default async function CasePage(props: CasePageProps) {
           <section className="wrap cta-band">
             <h2>¿Quieres una página así para tu negocio?</h2>
             <p className="muted">
-              Cuéntame qué vendes y a quién le vendes. Te digo qué haría falta y cuánto cuesta.
+              Cuéntame qué vendes y a quién le vendes. Te digo qué haría falta y
+              cuánto cuesta.
             </p>
-            <a href={quote} className="btn" target="_blank" rel="noopener noreferrer">
+            <a
+              href={quote}
+              className="btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Cotizar por WhatsApp
             </a>
           </section>

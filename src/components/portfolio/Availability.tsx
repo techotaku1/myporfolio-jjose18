@@ -70,11 +70,23 @@ const US_STARS = Array.from({ length: 12 }, (_, index) => ({
  * @param props - The flag to draw and the box it should fill.
  * @returns The flag as an SVG group.
  */
-function Flag(props: { code: FlagCode; x: number; y: number; w: number; h: number }) {
+function Flag(props: {
+  code: FlagCode;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}) {
   if (props.code === 'co') {
     return (
       <g>
-        <rect x={props.x} y={props.y} width={props.w} height={props.h / 2} fill="#FCD116" />
+        <rect
+          x={props.x}
+          y={props.y}
+          width={props.w}
+          height={props.h / 2}
+          fill="#FCD116"
+        />
         <rect
           x={props.x}
           y={props.y + props.h / 2}
@@ -96,7 +108,13 @@ function Flag(props: { code: FlagCode; x: number; y: number; w: number; h: numbe
   if (props.code === 'es') {
     return (
       <g>
-        <rect x={props.x} y={props.y} width={props.w} height={props.h} fill="#AA151B" />
+        <rect
+          x={props.x}
+          y={props.y}
+          width={props.w}
+          height={props.h}
+          fill="#AA151B"
+        />
         <rect
           x={props.x}
           y={props.y + props.h / 4}
@@ -114,7 +132,13 @@ function Flag(props: { code: FlagCode; x: number; y: number; w: number; h: numbe
 
   return (
     <g>
-      <rect x={props.x} y={props.y} width={props.w} height={props.h} fill="#FFFFFF" />
+      <rect
+        x={props.x}
+        y={props.y}
+        width={props.w}
+        height={props.h}
+        fill="#FFFFFF"
+      />
       {US_STRIPES.map((index) => (
         <rect
           x={props.x}
@@ -125,7 +149,13 @@ function Flag(props: { code: FlagCode; x: number; y: number; w: number; h: numbe
           key={index}
         />
       ))}
-      <rect x={props.x} y={props.y} width={cantonW} height={cantonH} fill="#3C3B6E" />
+      <rect
+        x={props.x}
+        y={props.y}
+        width={cantonW}
+        height={cantonH}
+        fill="#3C3B6E"
+      />
       {US_STARS.map((star) => (
         <circle
           cx={props.x + ((star.col + 0.5) * cantonW) / 4}
@@ -151,7 +181,9 @@ function MarkerCallout(props: { x: number; y: number; callout: Callout }) {
   const badgeY = props.y + props.callout.dy;
   // Connect to whichever edge of the badge faces the marker.
   const connectorX =
-    props.callout.dx < -props.callout.width / 2 ? badgeX + props.callout.width : badgeX;
+    props.callout.dx < -props.callout.width / 2
+      ? badgeX + props.callout.width
+      : badgeX;
 
   return (
     <g className="availability-callout" pointerEvents="none">
@@ -174,7 +206,13 @@ function MarkerCallout(props: { x: number; y: number; callout: Callout }) {
         stroke="var(--primary-line)"
         strokeWidth={0.3}
       />
-      <Flag code={props.callout.flag} x={badgeX + 2.4} y={badgeY + 2.2} w={5.4} h={3.6} />
+      <Flag
+        code={props.callout.flag}
+        x={badgeX + 2.4}
+        y={badgeY + 2.2}
+        w={5.4}
+        h={3.6}
+      />
       <text
         x={badgeX + 9.8}
         y={badgeY + badgeHeight / 2 + 0.5}
@@ -224,8 +262,8 @@ export function Availability() {
             <div className="rule" style={{ marginTop: '1rem' }} />
           </div>
           <p className="muted sub">
-            Based in Cali, Colombia. Open to remote roles and relocation in Spain and the United
-            States.
+            Based in Cali, Colombia. Open to remote roles and relocation in
+            Spain and the United States.
           </p>
         </div>
 
@@ -245,7 +283,9 @@ export function Availability() {
             style={{ height: 'auto' }}
             renderMarkerOverlay={({ marker, x, y }) => {
               const callout = CALLOUTS[marker.id];
-              return callout ? <MarkerCallout x={x} y={y} callout={callout} /> : null;
+              return callout ? (
+                <MarkerCallout x={x} y={y} callout={callout} />
+              ) : null;
             }}
           />
         </div>

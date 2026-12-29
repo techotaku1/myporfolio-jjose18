@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
-import { PHONE_E164, SERVICES, WHATSAPP_URL } from '@/components/portfolio/constants';
+import {
+  PHONE_E164,
+  SERVICES,
+  WHATSAPP_URL,
+} from '@/components/portfolio/constants';
 import { PortfolioLanding } from '@/components/portfolio/PortfolioLanding';
 import { getBaseUrl } from '@/utils/Helpers';
 
 const BASE_URL = getBaseUrl();
 
-const TITLE = 'Desarrollador Web Freelance en Cali | Páginas Web y Automatización';
+const TITLE =
+  'Desarrollador Web Freelance en Cali | Páginas Web y Automatización';
 
 const DESCRIPTION =
   'Páginas web, landing pages y automatización de WhatsApp para negocios en Cali. Tus clientes te encuentran en Google y te escriben por WhatsApp.';
@@ -79,7 +84,10 @@ const jsonLd = {
       },
       email: 'jsdg1818@gmail.com',
       telephone: PHONE_E164,
-      sameAs: ['https://github.com/techotaku1', 'https://www.linkedin.com/in/jjose18/'],
+      sameAs: [
+        'https://github.com/techotaku1',
+        'https://www.linkedin.com/in/jjose18/',
+      ],
       nationality: { '@type': 'Country', name: 'Colombia' },
       knowsLanguage: [
         { '@type': 'Language', name: 'Español', alternateName: 'es' },
@@ -170,7 +178,8 @@ const jsonLd = {
       '@id': `${BASE_URL}/#website`,
       url: BASE_URL,
       name: 'Jose David Gonzalez — Portfolio',
-      description: 'Portfolio personal de Jose David Gonzalez, desarrollador Full-Stack & AI.',
+      description:
+        'Portfolio personal de Jose David Gonzalez, desarrollador Full-Stack & AI.',
       author: { '@id': `${BASE_URL}/#person` },
       inLanguage: 'es-CO',
     },
@@ -193,7 +202,9 @@ export default function PortfolioHomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replaceAll('<', '\\u003c') }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replaceAll('<', '\\u003c'),
+        }}
       />
       <PortfolioLanding />
     </>

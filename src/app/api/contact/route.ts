@@ -13,7 +13,10 @@ const contactSchema = z.object({
 
 export async function POST(request: Request) {
   if (!Env.PASS_NODEMAILER) {
-    return NextResponse.json({ error: 'Email service is not configured' }, { status: 503 });
+    return NextResponse.json(
+      { error: 'Email service is not configured' },
+      { status: 503 }
+    );
   }
 
   const parsed = contactSchema.safeParse(await request.json());
@@ -42,6 +45,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json({ error: 'Failed to send message' }, { status: 502 });
+    return NextResponse.json(
+      { error: 'Failed to send message' },
+      { status: 502 }
+    );
   }
 }

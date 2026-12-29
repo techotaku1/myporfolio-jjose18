@@ -12,7 +12,9 @@ test.describe('AI tool tabs', () => {
     test('replaces the static grid with a tab list', async ({ page }) => {
       const section = page.locator('#ia');
 
-      await expect(section.getByRole('tablist', { name: 'Herramientas' })).toBeVisible();
+      await expect(
+        section.getByRole('tablist', { name: 'Herramientas' })
+      ).toBeVisible();
       await expect(section.locator('.ai-grid')).toBeHidden();
       await expect(section.getByRole('tab')).toHaveCount(6);
     });
@@ -36,7 +38,9 @@ test.describe('AI tool tabs', () => {
       await tabs.nth(3).click();
 
       await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true');
-      await expect(page.locator('#ia').getByRole('tabpanel')).toContainText(name ?? '');
+      await expect(page.locator('#ia').getByRole('tabpanel')).toContainText(
+        name ?? ''
+      );
     });
 
     test('moves between tabs with the keyboard', async ({ page }) => {

@@ -9,7 +9,7 @@ const drizzleBin = path.resolve(root, 'node_modules/drizzle-kit/bin.cjs');
 const result = spawnSync(
   process.execPath,
   [dotenvCli, '-c', '--', process.execPath, drizzleBin, 'migrate'],
-  { stdio: 'inherit', cwd: root },
+  { stdio: 'inherit', cwd: root }
 );
 
 process.exit(result.status ?? 1);

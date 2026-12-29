@@ -15,7 +15,7 @@ describe(sitemap, () => {
         `${base}/cv`,
         ...SERVICES.map((service) => `${base}/${service.slug}`),
         ...CASES.map((item) => `${base}/proyectos/${item.slug}`),
-      ]),
+      ])
     );
   });
 

@@ -52,7 +52,8 @@ export function AiToolTabs(props: { tools: AiTool[] }) {
           trigger: stage,
           pin: true,
           start: 'center center',
-          end: () => `+=${Math.round(window.innerHeight * SCROLL_PER_TAB * count)}`,
+          end: () =>
+            `+=${Math.round(window.innerHeight * SCROLL_PER_TAB * count)}`,
           invalidateOnRefresh: true,
           // Created after the page-level triggers: refresh it first so the triggers below it
           // measure the page with its pin spacing in place.
@@ -61,7 +62,10 @@ export function AiToolTabs(props: { tools: AiTool[] }) {
             const index = progressToIndex(self.progress, count);
             setActive(index);
             // How far the active segment has been scrolled, for its progress line.
-            stage.style.setProperty('--seg', String(Math.min(1, self.progress * count - index)));
+            stage.style.setProperty(
+              '--seg',
+              String(Math.min(1, self.progress * count - index))
+            );
           },
         });
 
@@ -76,7 +80,7 @@ export function AiToolTabs(props: { tools: AiTool[] }) {
         });
       };
     },
-    { scope: root },
+    { scope: root }
   );
 
   function select(index: number) {
@@ -94,7 +98,10 @@ export function AiToolTabs(props: { tools: AiTool[] }) {
     });
   }
 
-  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+  function onTabKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) {
     const next = tabIndexForKey(event.key, index, count);
 
     if (next === null) {
@@ -103,7 +110,9 @@ export function AiToolTabs(props: { tools: AiTool[] }) {
 
     event.preventDefault();
     const tabs =
-      event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+      event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+        '[role="tab"]'
+      );
     // The smooth scroll in `select` brings the stage into place; a focus scroll would fight it.
     tabs?.[next]?.focus({ preventScroll: true });
     select(next);

@@ -25,7 +25,8 @@ export const CASES: readonly Case[] = [
     business: 'Centro de estética facial en Florida, Estados Unidos.',
     url: 'https://vitaly-skin-care.vercel.app',
     image: '/cases/vitaly-skin-care.jpeg',
-    imageAlt: 'Página de inicio de Vitaly Skin Care con el botón Agendar por WhatsApp',
+    imageAlt:
+      'Página de inicio de Vitaly Skin Care con el botón Agendar por WhatsApp',
     summary:
       'Página en español para un centro de estética: cada tratamiento lleva a agendar la cita por WhatsApp.',
     delivered: [
@@ -41,10 +42,12 @@ export const CASES: readonly Case[] = [
   {
     slug: 'gold-lion-painting',
     name: 'Gold Lion Painting',
-    business: 'Empresa de pintura de casas en Sarasota y Manatee County, Florida.',
+    business:
+      'Empresa de pintura de casas en Sarasota y Manatee County, Florida.',
     url: 'https://lionpaintingservicesfl.com',
     image: '/cases/gold-lion-painting.jpeg',
-    imageAlt: 'Página de inicio de Gold Lion Painting con el botón para agendar una cotización',
+    imageAlt:
+      'Página de inicio de Gold Lion Painting con el botón para agendar una cotización',
     summary:
       'Sitio para una empresa de pintura, con una página por servicio y por ciudad para aparecer en Google en cada zona.',
     delivered: [

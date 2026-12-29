@@ -13,7 +13,9 @@ import vitest from 'ultracite/oxlint/vitest';
 const reactPreset = {
   ...react,
   rules: Object.fromEntries(
-    Object.entries(react.rules ?? {}).filter(([rule]) => rule !== 'react/react-compiler'),
+    Object.entries(react.rules ?? {}).filter(
+      ([rule]) => rule !== 'react/react-compiler'
+    )
   ),
 };
 

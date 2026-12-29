@@ -38,16 +38,21 @@ export function whatsappLink(message: string) {
  * that arrives shows which button the visitor pressed.
  */
 export const WHATSAPP_MESSAGES = {
-  general: 'Hola Jose David, vi tu página y quiero cotizar una página web para mi negocio.',
+  general:
+    'Hola Jose David, vi tu página y quiero cotizar una página web para mi negocio.',
   hero: 'Hola Jose David, quiero una página web que me traiga clientes por WhatsApp.',
-  contact: 'Hola Jose David, quiero contarte mi proyecto para que me des una cotización.',
+  contact:
+    'Hola Jose David, quiero contarte mi proyecto para que me des una cotización.',
 } as const;
 
 /** WhatsApp link with the general message, for the floating button and structured data. */
 export const WHATSAPP_URL = whatsappLink(WHATSAPP_MESSAGES.general);
 
 /** URL slug of each service page. */
-export type ServiceSlug = 'landing-pages' | 'paginas-web-cali' | 'automatizacion-whatsapp';
+export type ServiceSlug =
+  | 'landing-pages'
+  | 'paginas-web-cali'
+  | 'automatizacion-whatsapp';
 
 type Service = {
   slug: ServiceSlug;
@@ -91,7 +96,8 @@ export const SERVICES: readonly Service[] = [
     priceFromCop: 850_000,
     delivery: '7 a 10 días hábiles',
     priceNote: null,
-    message: 'Hola Jose David, quiero cotizar una landing page para mi negocio.',
+    message:
+      'Hola Jose David, quiero cotizar una landing page para mi negocio.',
     headline: 'Landing pages que llevan a tus clientes directo a WhatsApp',
     intro:
       'Una sola página, clara y rápida, para vender un servicio, lanzar una promoción o recibir pedidos. Quien la visita entiende lo que ofreces y te escribe por WhatsApp con un toque.',
@@ -119,7 +125,8 @@ export const SERVICES: readonly Service[] = [
     priceFromCop: 1_700_000,
     delivery: '3 a 4 semanas',
     priceNote: null,
-    message: 'Hola Jose David, quiero cotizar una página web completa para mi negocio.',
+    message:
+      'Hola Jose David, quiero cotizar una página web completa para mi negocio.',
     headline: 'Páginas web para negocios en Cali',
     intro:
       'La página completa de tu negocio: lo que ofreces, fotos, ubicación, horario y un botón de WhatsApp en cada servicio. Hecha para que te encuentren en Google cuando buscan lo que vendes en Cali.',
@@ -146,7 +153,8 @@ export const SERVICES: readonly Service[] = [
     priceFromCop: 1_200_000,
     delivery: '1 a 2 semanas',
     priceNote: 'Lo que Meta cobra por los mensajes de WhatsApp va aparte',
-    message: 'Hola Jose David, quiero automatizar la atención por WhatsApp de mi negocio.',
+    message:
+      'Hola Jose David, quiero automatizar la atención por WhatsApp de mi negocio.',
     headline: 'Automatización de WhatsApp para tu negocio',
     intro:
       'Si todos los días respondes las mismas preguntas, confirmas citas a mano o copias pedidos a una hoja de cálculo, eso se puede automatizar. Tú atiendes lo importante y lo repetitivo se hace solo.',

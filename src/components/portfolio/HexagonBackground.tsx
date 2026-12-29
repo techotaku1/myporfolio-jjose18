@@ -28,14 +28,25 @@ export function HexagonBackground(props: HexagonBackgroundProps) {
   const baseMarginTop = -36 - 0.275 * (hexagonSize - 100);
   const computedMarginTop = baseMarginTop + hexagonMargin;
 
-  const getRows = useCallback(() => Math.ceil(window.innerHeight / rowSpacing) + 2, [rowSpacing]);
+  const getRows = useCallback(
+    () => Math.ceil(window.innerHeight / rowSpacing) + 2,
+    [rowSpacing]
+  );
   const getColumns = useCallback(
     () => Math.ceil(window.innerWidth / hexagonWidth) + 2,
-    [hexagonWidth],
+    [hexagonWidth]
   );
 
-  const rows = useSyncExternalStore(subscribeToResize, getRows, getServerGridSnapshot);
-  const columns = useSyncExternalStore(subscribeToResize, getColumns, getServerGridSnapshot);
+  const rows = useSyncExternalStore(
+    subscribeToResize,
+    getRows,
+    getServerGridSnapshot
+  );
+  const columns = useSyncExternalStore(
+    subscribeToResize,
+    getColumns,
+    getServerGridSnapshot
+  );
   const grid = { rows, columns };
 
   return (
@@ -48,7 +59,8 @@ export function HexagonBackground(props: HexagonBackgroundProps) {
             className="hbg-row"
             style={{
               marginTop: computedMarginTop,
-              marginLeft: (row % 2 === 0 ? -(hexagonSize / 2) : hexagonMargin / 2) - 10,
+              marginLeft:
+                (row % 2 === 0 ? -(hexagonSize / 2) : hexagonMargin / 2) - 10,
             }}
           >
             {Array.from({ length: grid.columns }).map((_col, col) => (

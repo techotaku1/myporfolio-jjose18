@@ -22,11 +22,13 @@ export function Hero() {
             <span className="hero-tagline">{PROFILE.name}</span>
           </div>
           <h1 className="display hero-title">
-            Desarrollador web en Cali: páginas que te traen clientes por WhatsApp
+            Desarrollador web en Cali: páginas que te traen clientes por
+            WhatsApp
           </h1>
           <p className="lead enter">
-            Hago páginas web para negocios de Cali y del resto de Colombia. Tus clientes entienden
-            lo que ofreces, te encuentran en Google y te escriben por WhatsApp con un solo toque.
+            Hago páginas web para negocios de Cali y del resto de Colombia. Tus
+            clientes entienden lo que ofreces, te encuentran en Google y te
+            escriben por WhatsApp con un solo toque.
           </p>
           <div className="hero-actions enter">
             <a
@@ -40,7 +42,9 @@ export function Hero() {
             <a href="#servicios" className="btn btn-secondary">
               Ver servicios
             </a>
-            <p className="hero-note muted">Normalmente respondo el mismo día.</p>
+            <p className="hero-note muted">
+              Normalmente respondo el mismo día.
+            </p>
           </div>
         </div>
 
@@ -59,8 +63,8 @@ export function Hero() {
             preload
           />
           <figcaption>
-            Vitaly Skin Care, centro de estética facial: la página lleva a cada clienta a agendar su
-            cita por WhatsApp.
+            Vitaly Skin Care, centro de estética facial: la página lleva a cada
+            clienta a agendar su cita por WhatsApp.
           </figcaption>
         </figure>
       </div>

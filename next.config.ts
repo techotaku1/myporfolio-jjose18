@@ -14,7 +14,12 @@ const baseConfig: NextConfig = {
   // Arcjet ships its analysis engine as inlined WASM whose virtual modules do
   // not resolve under Turbopack. The proxy runs in the Node.js runtime, so
   // opt these packages out of bundling and let Node `require` them natively.
-  serverExternalPackages: ['@arcjet/next', 'arcjet', '@arcjet/analyze', '@arcjet/analyze-wasm'],
+  serverExternalPackages: [
+    '@arcjet/next',
+    'arcjet',
+    '@arcjet/analyze',
+    '@arcjet/analyze-wasm',
+  ],
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,

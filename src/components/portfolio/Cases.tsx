@@ -15,8 +15,8 @@ export function Cases() {
             <div className="rule" style={{ marginTop: '1rem' }} />
           </div>
           <p className="muted sub">
-            Negocios reales que hoy reciben clientes con estas páginas. Puedes abrirlas y probarlas
-            tú mismo.
+            Negocios reales que hoy reciben clientes con estas páginas. Puedes
+            abrirlas y probarlas tú mismo.
           </p>
         </div>
         <div className="cases">
@@ -30,7 +30,10 @@ export function Cases() {
                 sizes="(min-width: 1000px) 30vw, (min-width: 640px) 50vw, 100vw"
               />
               <h3>
-                <Link className="card-link" href={{ pathname: `/proyectos/${item.slug}` }}>
+                <Link
+                  className="card-link"
+                  href={{ pathname: `/proyectos/${item.slug}` }}
+                >
                   {item.name}
                 </Link>
               </h3>

@@ -3,7 +3,13 @@ import Link from 'next/link';
 import { getBaseUrl } from '@/utils/Helpers';
 import { findCase } from './caseStudies';
 import type { ServiceSlug } from './constants';
-import { getService, PRICING_NOTE, PROCESS_STEPS, serviceOffer, whatsappLink } from './constants';
+import {
+  getService,
+  PRICING_NOTE,
+  PROCESS_STEPS,
+  serviceOffer,
+  whatsappLink,
+} from './constants';
 import { Footer } from './Footer';
 import { HexagonBackground } from './HexagonBackground';
 import { PackageTerms } from './PackageTerms';
@@ -62,7 +68,9 @@ export function ServiceLanding(props: { slug: ServiceSlug }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replaceAll('<', '\\u003c') }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replaceAll('<', '\\u003c'),
+        }}
       />
       <HexagonBackground />
       <div className="hbg-content">
@@ -73,7 +81,12 @@ export function ServiceLanding(props: { slug: ServiceSlug }) {
             <h1 className="display">{service.headline}</h1>
             <p className="lead muted">{service.intro}</p>
             <div className="hero-actions">
-              <a href={quote} className="btn" target="_blank" rel="noopener noreferrer">
+              <a
+                href={quote}
+                className="btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Cotizar por WhatsApp
               </a>
             </div>
@@ -114,7 +127,9 @@ export function ServiceLanding(props: { slug: ServiceSlug }) {
               <ul className="related-cases">
                 {cases.map((item) => (
                   <li key={item.slug}>
-                    <Link href={{ pathname: `/proyectos/${item.slug}` }}>{item.name}</Link>
+                    <Link href={{ pathname: `/proyectos/${item.slug}` }}>
+                      {item.name}
+                    </Link>
                     <span className="muted">{item.summary}</span>
                   </li>
                 ))}
@@ -124,9 +139,15 @@ export function ServiceLanding(props: { slug: ServiceSlug }) {
           <section className="wrap cta-band">
             <h2>¿Hablamos de tu negocio?</h2>
             <p className="muted">
-              Escríbeme por WhatsApp con lo que necesitas. Normalmente respondo el mismo día.
+              Escríbeme por WhatsApp con lo que necesitas. Normalmente respondo
+              el mismo día.
             </p>
-            <a href={quote} className="btn" target="_blank" rel="noopener noreferrer">
+            <a
+              href={quote}
+              className="btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Cotizar por WhatsApp
             </a>
           </section>

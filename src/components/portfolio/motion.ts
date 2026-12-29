@@ -75,7 +75,11 @@ export function indexToProgress(index: number, count: number): number {
  * @param count - Number of tabs in the list.
  * @returns Index of the tab to focus, or `null` when the key does not move focus.
  */
-export function tabIndexForKey(key: string, current: number, count: number): number | null {
+export function tabIndexForKey(
+  key: string,
+  current: number,
+  count: number
+): number | null {
   switch (key) {
     case 'ArrowDown':
     case 'ArrowRight': {
@@ -107,7 +111,11 @@ export type AssembleSide = 'left' | 'right' | 'bottom';
  * @param viewportWidth - Viewport width in pixels.
  * @returns `left` or `right` for blocks off to one side, `bottom` otherwise.
  */
-export function assembleSide(left: number, width: number, viewportWidth: number): AssembleSide {
+export function assembleSide(
+  left: number,
+  width: number,
+  viewportWidth: number
+): AssembleSide {
   if (viewportWidth <= 0 || width >= viewportWidth * 0.6) {
     return 'bottom';
   }

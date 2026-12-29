@@ -13,7 +13,9 @@ describe('case studies', () => {
 
   it('ships the screenshot of every case in the public folder', () => {
     for (const item of CASES) {
-      expect(existsSync(path.join(process.cwd(), 'public', item.image))).toBeTruthy();
+      expect(
+        existsSync(path.join(process.cwd(), 'public', item.image))
+      ).toBeTruthy();
     }
   });
 

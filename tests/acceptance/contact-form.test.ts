@@ -10,7 +10,9 @@ import { PROFILE } from '@/components/portfolio/constants';
 const { sendMail, createTransport } = vi.hoisted(() => {
   const send = vi.fn<(message: object) => Promise<object>>();
   // Typed loosely: only the one method the route uses is faked.
-  const create: Mock = vi.fn<() => { sendMail: typeof send }>(() => ({ sendMail: send }));
+  const create: Mock = vi.fn<() => { sendMail: typeof send }>(() => ({
+    sendMail: send,
+  }));
   return { sendMail: send, createTransport: create };
 });
 
@@ -25,7 +27,10 @@ const MESSAGE = {
 const submit = async (body: unknown) => {
   const { POST } = await import('@/app/api/contact/route');
   return await POST(
-    new Request('http://localhost/api/contact', { method: 'POST', body: JSON.stringify(body) }),
+    new Request('http://localhost/api/contact', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    })
   );
 };
 
@@ -52,7 +57,7 @@ describe('the contact form', () => {
         replyTo: MESSAGE.email,
         subject: expect.stringContaining(MESSAGE.name),
         text: expect.stringContaining(MESSAGE.msg),
-      }),
+      })
     );
   });
 
@@ -74,7 +79,9 @@ describe('the contact form', () => {
     const response = await submit(MESSAGE);
 
     expect(response.status).toBe(502);
-    await expect(response.json()).resolves.toStrictEqual({ error: 'Failed to send message' });
+    await expect(response.json()).resolves.toStrictEqual({
+      error: 'Failed to send message',
+    });
   });
 
   it('admits it when the mail password is missing', async () => {
